@@ -26,13 +26,27 @@ const PORT = Number(process.env.PORT) || 3000;
 const { db, httpError } = store;
 /** sessionSecret ไม่เปลี่ยนหลังสร้าง จึงอ่านครั้งเดียวตอนเริ่มระบบ */
 let SESSION_SECRET = null;
-/** เริ่มระบบ (สร้างตาราง/seed/รหัสผู้ดูแล) — ทุกคำขอรอให้เสร็จก่อน */
-const ready = (async () => {
-  await store.open();
-  await initPassword();
-  SESSION_SECRET = (await store.getSettings({ includeSecret: true })).sessionSecret;
-})();
-ready.catch((e) => console.error('[init] failed:', e));
+/**
+ * เริ่มระบบ (สร้างตาราง/seed/รหัสผู้ดูแล) — ทุกคำขอรอให้เสร็จก่อน
+ * ถ้าล้มเหลว (เช่น เชื่อมต่อฐานข้อมูลไม่ได้ชั่วคราว) จะไม่จำความล้มเหลวไว้ คำขอถัดไปจะลองใหม่
+ * ไม่เช่นนั้น instance บน Vercel ที่เริ่มไม่สำเร็จครั้งเดียวจะตอบ 500 ตลอดไป
+ */
+let readyPromise = null;
+function ready() {
+  if (!readyPromise) {
+    readyPromise = (async () => {
+      await store.open();
+      await initPassword();
+      SESSION_SECRET = (await store.getSettings({ includeSecret: true })).sessionSecret;
+    })().catch((e) => {
+      readyPromise = null;
+      console.error('[init] failed (will retry on next request):', e);
+      throw e;
+    });
+  }
+  return readyPromise;
+}
+ready().catch(() => {});
 
 // ======================= ADMIN AUTH =======================
 function hashPassword(pw) {
@@ -156,7 +170,7 @@ app.use((req, res, next) => {
 });
 app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: 0 }));
 // รอให้ฐานข้อมูลพร้อมก่อนตอบคำขอแบบไดนามิก
-app.use((req, res, next) => ready.then(() => next(), next));
+app.use((req, res, next) => ready().then(() => next(), next));
 /** ไฟล์แนบเก็บในฐานข้อมูล (ตาราง files) */
 app.get('/uploads/:name', async (req, res) => {
   const f = await store.getFile(path.basename(String(req.params.name)));
@@ -948,11 +962,11 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
-  ready.then(() =>
+  ready().then(() =>
     app.listen(PORT, () => {
       console.log(`ระบบประเมินเครื่องมือวิจัย พร้อมใช้งานที่ http://localhost:${PORT}/admin  (ฐานข้อมูล: ${store.IS_LOCAL ? 'ไฟล์ในเครื่อง' : 'Turso'})`);
     })
   );
 }
-app.ready = ready;
+Object.defineProperty(app, 'ready', { get: ready });
 module.exports = app;

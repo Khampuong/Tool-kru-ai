@@ -152,6 +152,7 @@ button.primary, .btn.primary {
 button.primary:hover, .btn.primary:hover { color: #fff; background-position: 100% 0; transform: translateY(-1px); box-shadow: 0 12px 28px -8px rgba(108,77,255,.65); }
 button.danger { color: var(--bad); border-color: rgba(229, 41, 75, .35); }
 button.danger:hover { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+button.small-btn { padding: 3px 10px; font-size: .8rem; line-height: 1.4; }
 button.ghost { border-color: transparent; background: transparent; }
 button.sm, .btn.sm { padding: 5px 12px; font-size: 0.84rem; }
 button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }

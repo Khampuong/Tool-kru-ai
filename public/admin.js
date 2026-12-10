@@ -403,7 +403,8 @@ async function viewInstruments() {
       const scales = [i.useIoc && 'IOC', i.useRating && esc(i.ratingLabel) + ' 5 ระดับ'].filter(Boolean).join(' + ');
       return `<a class="card" href="#/instrument/${i.id}" style="text-decoration:none;color:inherit;display:block">
         <div class="row between"><span class="badge info">${esc(i.code ? 'ชุดที่ ' + Number(i.code) : 'ไม่ระบุชุด')}${i.phase ? ' · ' + esc(i.phase) : ''}</span>
-          ${i.active ? '' : '<span class="badge bad">ปิดรับ</span>'}${i.kind === 'survey' ? '<span class="badge">แบบสอบถามผู้ใช้</span>' : ''}</div>
+          <span class="row" style="gap:6px">${i.active ? '' : '<span class="badge bad">ปิดรับ</span>'}${i.kind === 'survey' ? '<span class="badge">แบบสอบถามผู้ใช้</span>' : ''}
+          <button type="button" class="danger small-btn" data-del-inst="${i.id}" data-title="${esc(i.title)}" title="ลบแบบประเมิน">🗑 ลบ</button></span></div>
         <div class="inst-head"><span class="inst-ic">${(INST_ICON[i.code] || ['📋'])[0]}</span>
           <div><div class="small muted">${esc((INST_ICON[i.code] || [, ''])[1])}</div><h3 style="margin:0">${esc(i.title)}</h3></div></div>
         <div class="small muted" style="margin-bottom:10px">${esc(i.subtitle)}</div>
@@ -418,6 +419,14 @@ async function viewInstruments() {
     const r = await api('POST', '/api/admin/instruments', { title: 'แบบประเมินใหม่' });
     location.hash = `#/instrument/${r.id}/edit`;
   });
+  view.querySelectorAll('[data-del-inst]').forEach((b) =>
+    b.addEventListener('click', async (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (!(await confirmBox(`ลบ “${b.dataset.title}” พร้อมรายการประเมินและลิงก์ผู้ประเมินทั้งหมด?`, { danger: true, okText: 'ลบ' }))) return;
+      if (await apiForce('DELETE', `/api/admin/instruments/${b.dataset.delInst}`)) viewInstruments();
+    })
+  );
 }
 
 // ======================= instrument detail =======================
