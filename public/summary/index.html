@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สรุปวิทยานิพนธ์ Happy Smart Campus</title>
+<meta name="claude:search" content="หน้าเว็บสรุปวิทยานิพนธ์ระดับปริญญาเอกเรื่องการจัดการวิทยาลัยอาชีวศึกษาอัจฉริยะด้วยอินเทอร์เน็ตเชื่อมโยงพฤติกรรม (IoB) และอวตารโอภาปราศรัยสู่องค์กรแห่งความสุข สำหรับผู้เชี่ยวชาญที่ตรวจสอบเครื่องมือวิจัย 7 ชุด มีแผนภาพกรอบแนวคิด จัดเรียงตาม 6 ระยะของการวิจัย ตารางตัวบ่งชี้ 19 ตัวที่กรองได้ ภาพประกอบจากเล่ม (ขั้นตอนวิจัย กรอบแนวคิด เส้นทางบุคคล สถาปัตยกรรม แพลตฟอร์ม โมเดล PDCA) และแนวทางการให้คะแนน IOC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research brief handed to expert reviewers, calm and exact
+   IDEA the printed instrument-review dossier a committee receives, ruled and tabbed
+   PICTURE the conceptual framework drawn large: four IV blocks flowing into the happy-organization column
+   COLOUR white ground, ink #13201f, deep teal #0d5c57 leads, marigold #e9a822 marks what experts judge
+   TYPE Noto Serif Thai for titles, IBM Plex Sans Thai for text
+   LAYOUT title and ask across the top, framework full width beneath; phone stacks IV blocks then DV */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1615);--ink:light-dark(#13201f,#e6efed);--mute:light-dark(#566664,#9db0ad);--rule:light-dark(#d9e2e0,#26403c);--teal:light-dark(#0d5c57,#5cc2b8);--tealsoft:light-dark(#e3f1ef,#13302d);--gold:light-dark(#e9a822,#f2bd4c);--goldsoft:light-dark(#fdf3dc,#33290f);--panel:light-dark(#f6f9f8,#132120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif Thai",serif;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);margin-bottom:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+.chip{display:inline-block;font-size:13px;padding:1px 9px;border-radius:99px;white-space:nowrap;font-weight:500}
+.c-iob{background:var(--tealsoft);color:var(--teal)}
+.c-q{background:var(--goldsoft);color:light-dark(#7a5300,#f2bd4c)}
+.c-mix{border:1px solid var(--rule);color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none;max-width:40%}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:#fff;padding-bottom:0}
+.top .kick{color:color-mix(in srgb,#fff 78%,transparent);font-size:15px;margin-bottom:10px}
+.top h1{font-size:clamp(28px,4.2vw,46px);max-width:24ch}
+.top .en{color:color-mix(in srgb,#fff 75%,transparent);font-size:15px;margin:12px 0 18px;max-width:80ch}
+.ask{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;padding-bottom:26px}
+.ask .call{background:var(--gold);color:#1f1600;border-radius:10px;padding:16px 18px;font-weight:500}
+.ask .call b{font-size:18px;display:block}
+.people{font-size:15px;color:color-mix(in srgb,#fff 88%,transparent)}
+.people div{padding:3px 0;border-bottom:1px solid color-mix(in srgb,#fff 22%,transparent)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:8px;min-height:40px}
+.nav a:hover,.nav a:focus-visible{background:var(--tealsoft);color:var(--teal);outline:none}
+@media(max-width:760px){.ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="kick">วิทยานิพนธ์ระดับปริญญาเอก · เอกสารประกอบการตรวจสอบเครื่องมือวิจัย</div>
+  <h1>การจัดการวิทยาลัยอาชีวศึกษาอัจฉริยะโดยอินเทอร์เน็ตเชื่อมโยงพฤติกรรมด้วยอวตารโอภาปราศรัย สู่องค์กรแห่งความสุข</h1>
+  <p class="en">Management of Smart Campus Vocational College Using the Internet of Behaviors with Artificial Intelligent Conversational Avatar to a Happy Organization</p>
+  <div class="ask">
+    <div class="people">
+      <div><b>ผู้วิจัย</b> นางสาวภัททชฎา คำพวง · สาขาวิชาเทคโนโลยีสารสนเทศและการสื่อสารเพื่อการศึกษา มจพ.</div>
+      <div><b>อาจารย์ที่ปรึกษาหลัก</b> ศ.ดร.ปรัชญนันท์ นิลสุข</div>
+      <div><b>อาจารย์ที่ปรึกษาร่วม</b> ศ.ดร.ปณิตา วรรณพิรุณ</div>
+    </div>
+    <div class="call"><b>ขอความอนุเคราะห์ผู้เชี่ยวชาญ</b>ตรวจเครื่องมือวิจัย 7 ชุด (ระยะที่ 1–6) ในระบบ <a href="https://tool-kru-ai.vercel.app/" style="color:#1f1600">tool-kru-ai.vercel.app</a> · ชุดที่ 1–2 ใช้ IOC ≥ 0.50 ร่วมกับความเหมาะสม 5 ระดับ</div>
+  </div>
+</div></header>
+<style>
+.pstrip{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.pstrip a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:15px;padding:6px 12px 6px 6px;border-radius:99px;border:1px solid var(--rule);min-height:44px}
+.pstrip a span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--tealsoft);color:var(--teal)}
+.pstrip a.now span{background:var(--gold);color:#1f1600}
+.pstrip a:hover,.pstrip a:focus-visible{border-color:var(--teal);outline:none}
+.phd{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:18px}
+.pn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 24px "Noto Serif Thai",serif;background:var(--teal);color:#fff}
+.inst{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-top:8px;background:var(--bg)}
+.inst .set{background:var(--teal);color:#fff;font-weight:600;border-radius:8px;padding:4px 10px;white-space:nowrap;font-size:15px}
+.inst b{font-weight:600;font-size:16px;line-height:1.45}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.meta span{font-size:13px;border-radius:99px;padding:1px 10px;background:var(--tealsoft);color:var(--teal);white-space:nowrap}
+.pt{font-size:15px;color:var(--mute);margin-bottom:2px}
+.pst{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:0 8px;margin-left:4px}
+.pst.wait{background:var(--gold);color:#1f1600}.pst.ok{background:var(--tealsoft);color:var(--teal)}.pst.no{border:1px solid var(--rule);color:var(--mute)}
+.chk{background:var(--goldsoft);border-left:4px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0;margin-top:10px;font-size:15px;max-width:80ch}
+.chk b{margin-right:6px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:15px}
+.card h3{font-size:16px}
+.card p{color:var(--mute);margin:0}
+@media(max-width:900px){.pstrip{position:static}}
+@media(max-width:520px){.phd{grid-template-columns:44px minmax(0,1fr)}.pn{width:42px;height:42px;font-size:20px}}
+</style>
+<nav class="pstrip" aria-label="ระยะของเครื่องมือ">
+  <a href="#overview"><span>◎</span>ภาพรวม</a>  <a href="#p1"><span>1</span>ชุดที่ 1 · องค์ประกอบ</a><a href="#p2"><span>2</span>ชุดที่ 2 · ตัวบ่งชี้</a><a href="#p3"><span>3</span>ชุดที่ 3 · สถาปัตยกรรม</a><a href="#p4"><span>4</span>ชุดที่ 4 · แพลตฟอร์มและอวตาร</a><a href="#p5"><span>5</span>ชุดที่ 5 · โมเดลการจัดการ</a><a href="#p6"><span>6</span>ชุดที่ 6–7 · ผู้ใช้</a><a href="#ioc"><span>✓</span>วิธีให้คะแนน</a>
+</nav>
+<style>
+.pic{margin:0 0 18px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
+.pic img{display:block;width:100%;height:auto;border-radius:6px}
+.pic figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.ov{padding-block:24px}
+</style>
+<section class="band ov alt" id="overview"><div class="wrap">
+  <h2>ภาพรวม 6 ระยะของการวิจัยและเครื่องมือที่ใช้</h2>
+  <figure class="pic"><a href="img/phases.jpg" target="_blank" rel="noopener"><img src="img/phases.jpg" width="1900" height="748" alt="ภาพขั้นตอนการวิจัย 6 ระยะ และเครื่องมือ/ผู้ให้ข้อมูลของแต่ละระยะ" loading="lazy"></a><figcaption>ภาพขั้นตอนการวิจัย 6 ระยะ และเครื่องมือ/ผู้ให้ข้อมูลของแต่ละระยะ · แตะภาพเพื่อดูขนาดเต็ม</figcaption></figure>
+</div></section>
+
+<style>
+.fw{display:grid;grid-template-columns:minmax(0,2.2fr) 56px minmax(0,1fr);gap:0;align-items:stretch}
+.ivs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.iv{border:1px solid var(--rule);border-top:4px solid var(--teal);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.iv h3 span{color:var(--teal);font-family:"Noto Serif Thai",serif}
+.iv ol,.dv ul{margin:0;padding-left:1.3em;font-size:15px}
+.iv li,.dv li{padding:1px 0}
+.arrow{display:flex;align-items:center;justify-content:center}
+.arrow svg{width:44px;height:44px}
+.dv{background:var(--goldsoft);border:2px solid var(--gold);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.dv h3{font-family:"Noto Serif Thai",serif;font-size:20px}
+.dv .d{border-top:1px solid color-mix(in srgb,var(--gold) 50%,transparent);padding-top:10px}
+.dv .d b{display:block}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:820px){.fw{grid-template-columns:minmax(0,1fr)}.arrow{height:52px}.arrow svg{transform:rotate(90deg)}}
+@media(max-width:520px){.ivs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="p1"><div class="wrap">
+<div class="phd"><span class="pn">1</span><div><div class="pt">ระยะที่ 1 · สังเคราะห์องค์ประกอบการจัดการวิทยาลัยอาชีวศึกษาอัจฉริยะโดย IoB ด้วยอวตารโอภาปราศรัย</div>
+  <div class="inst"><span class="set">ชุดที่ 1</span><div><b>แบบประเมินความสอดคล้องและความเหมาะสมขององค์ประกอบการจัดการวิทยาลัยอาชีวศึกษาอัจฉริยะโดย IoB ด้วยอวตารโอภาปราศรัย</b><div class="meta"><span>55 ข้อ</span><span>IOC + ความเหมาะสม 5 ระดับ</span></div></div></div>
+  <div class="chk"><b>สิ่งที่ผู้เชี่ยวชาญตรวจ</b> ความสอดคล้องขององค์ประกอบ 25 ข้อ (กล่องสีเขียว) กับตัวแปรต้นแต่ละตัว ความครบถ้วน และความไม่ซ้ำซ้อน</div></div></div>
+  <h2>ตัวแปรต้น 4 ตัว 25 องค์ประกอบ ส่งผลต่อองค์กรแห่งความสุข 4 ด้าน</h2>
+  <p class="lead">กรอบแนวคิดการวิจัย (ภาพที่ 1-1) ความสัมพันธ์จะทดสอบด้วย SEM ในบทที่ 4</p>
+  <figure class="pic"><a href="img/framework-vector.png" target="_blank" rel="noopener"><img src="img/framework.jpg" width="2400" height="1506" alt="ภาพกรอบแนวคิดการวิจัย ตัวแปรต้น 4 ตัว และตัวแปรตาม 4 ด้าน" loading="lazy"></a><figcaption>ภาพกรอบแนวคิดการวิจัย ตัวแปรต้น 4 ตัว และตัวแปรตาม 4 ด้าน · แตะภาพเพื่อดูขนาดเต็ม</figcaption></figure>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+</style>
+
+
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dimrow td{background:var(--tealsoft);font-weight:600;color:var(--teal)}
+.tally{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:16px;font-size:15px}
+.tally b{font-size:28px;font-family:"Noto Serif Thai",serif;margin-right:6px}
+</style>
+<section class="band alt" id="p2"><div class="wrap">
+<div class="phd"><span class="pn">2</span><div><div class="pt">ระยะที่ 2 · สังเคราะห์องค์ประกอบและตัวบ่งชี้องค์กรแห่งความสุขที่วัดได้ด้วย IoB</div>
+  <div class="inst"><span class="set">ชุดที่ 2</span><div><b>แบบประเมินความสอดคล้องและความเหมาะสมขององค์ประกอบและตัวบ่งชี้องค์กรแห่งความสุขที่วัดได้ด้วย IoB</b><div class="meta"><span>19 ข้อ</span><span>IOC + ความเหมาะสม 5 ระดับ</span></div></div></div>
+  <div class="chk"><b>สิ่งที่ผู้เชี่ยวชาญตรวจ</b> ตัวบ่งชี้ 19 ตัวสอดคล้องกับด้านขององค์กรแห่งความสุขหรือไม่ และเทคโนโลยี/วิธีเก็บข้อมูลวัดสิ่งนั้นได้จริงและเหมาะสมด้านจริยธรรมหรือไม่</div></div></div>
+  <h2>ตัวบ่งชี้ 19 ตัว: 10 ตัววัดด้วย IoB/IoT โดยตรง</h2>
+  <p class="lead">ร่างตารางที่ 3-3 ตัวบ่งชี้องค์กรแห่งความสุขที่วัดได้ด้วย IoB รอผู้เชี่ยวชาญตรวจ IOC ≥ 0.50</p>
+  <figure class="pic"><a href="img/journey.jpg" target="_blank" rel="noopener"><img src="img/journey.jpg" width="1900" height="779" alt="ภาพเส้นทางของบุคคลหนึ่งวัน: จุดที่ IoB เก็บข้อมูลและด้านขององค์กรแห่งความสุขที่เชื่อมโยง" loading="lazy"></a><figcaption>ภาพเส้นทางของบุคคลหนึ่งวัน: จุดที่ IoB เก็บข้อมูลและด้านขององค์กรแห่งความสุขที่เชื่อมโยง · แตะภาพเพื่อดูขนาดเต็ม</figcaption></figure>
+  <div class="tally"><span><b>10</b>IoB/IoT</span><span><b>6</b>แบบสอบถาม/เอกสาร</span><span><b>3</b>แบบผสม</span></div>
+  <div class="seg" role="group" aria-label="กรองตามแหล่งข้อมูล" id="indF">
+    <button type="button" data-f="all" aria-pressed="true">ทั้งหมด 19</button>
+    <button type="button" data-f="iob" aria-pressed="false">IoB/IoT</button>
+    <button type="button" data-f="q" aria-pressed="false">แบบสอบถาม/เอกสาร</button>
+    <button type="button" data-f="mix" aria-pressed="false">แบบผสม</button>
+  </div>
+  <div class="scroll"><table class="stack" id="indT"><thead><tr><th>ตัวบ่งชี้</th><th>แหล่งข้อมูล</th><th>เทคโนโลยี / วิธีเก็บข้อมูล</th><th>กลุ่มเป้าหมาย</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+
+<style>
+.archfig{margin:0;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.archfig svg{display:block;width:100%;min-width:640px;height:auto;font-family:"IBM Plex Sans Thai",sans-serif}
+.archfig figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+</style>
+<section class="band" id="p3"><div class="wrap">
+<div class="phd"><span class="pn">3</span><div><div class="pt">ระยะที่ 3 · ออกแบบสถาปัตยกรรมระบบ</div>
+  <div class="inst"><span class="set">ชุดที่ 3</span><div><b>แบบประเมินความเหมาะสมของสถาปัตยกรรมวิทยาลัยอาชีวศึกษาอัจฉริยะโดย IoB ด้วยอวตารโอภาปราศรัยสู่องค์กรแห่งความสุข</b><div class="meta"><span>18 ข้อ</span><span>ความเหมาะสม 5 ระดับ</span></div></div></div>
+  <div class="chk"><b>สิ่งที่ผู้เชี่ยวชาญตรวจ</b> ความเหมาะสมและความครบถ้วนของ 6 ชั้นและฐานรองรับ รวมถึงการไหลของข้อมูลจาก IoT ถึงผู้ใช้</div></div></div>
+  <h2>สถาปัตยกรรม 6 ชั้น ข้อมูลไหลจาก IoT ขึ้นสู่ผู้ใช้</h2>
+  <p class="lead">ร่างตารางที่ 3-4 · ชั้นที่เน้นสีคือนวัตกรรมหลักของงานวิจัย ทุกชั้นวางอยู่บนฐานธรรมาภิบาลข้อมูล</p>
+  <figure class="pic"><a href="img/architecture.jpg" target="_blank" rel="noopener"><img src="img/architecture.jpg" width="1900" height="1308" alt="ภาพร่างสถาปัตยกรรมวิทยาลัยอาชีวศึกษาอัจฉริยะโดย IoB ด้วยอวตารโอภาปราศรัย (6 ชั้น + ธรรมาภิบาลข้อมูล)" loading="lazy"></a><figcaption>ภาพร่างสถาปัตยกรรมวิทยาลัยอาชีวศึกษาอัจฉริยะโดย IoB ด้วยอวตารโอภาปราศรัย (6 ชั้น + ธรรมาภิบาลข้อมูล) · แตะภาพเพื่อดูขนาดเต็ม</figcaption></figure>
+  <p class="note">การเก็บข้อมูลใบหน้าและพฤติกรรมจะทำหลังได้รับรองจริยธรรมการวิจัยในมนุษย์เท่านั้น</p>
+</div></section>
+
+
+<section class="band alt" id="p4"><div class="wrap">
+<div class="phd"><span class="pn">4</span><div><div class="pt">ระยะที่ 4 · พัฒนาแพลตฟอร์มและอวตารโอภาปราศรัย (SDLC)</div>
+  <div class="inst"><span class="set">ชุดที่ 4</span><div><b>แบบประเมินความเหมาะสมของแพลตฟอร์มและอวตารโอภาปราศรัย</b><div class="meta"><span>25 ข้อ</span><span>ความเหมาะสม 5 ระดับ</span></div></div></div>
+  <div class="chk"><b>สิ่งที่ผู้เชี่ยวชาญตรวจ</b> คุณภาพและความเหมาะสมของแพลตฟอร์มต้นแบบในการรองรับตัวบ่งชี้และการใช้งานจริง</div></div></div>
+  <h2>ต้นแบบ Happy Smart Campus แสดงแต่ละตัวแปรเป็นหน้าจอ</h2>
+  <p class="lead">เว็บแอปจำลอง บริบทวิทยาลัยอาชีวศึกษาจังหวัดเชียงใหม่ ภาคเรียนที่ 2/2569 ตัวเลขในต้นแบบเป็นข้อมูลจำลอง</p>
+  <figure class="pic"><a href="img/platform.jpg" target="_blank" rel="noopener"><img src="img/platform.jpg" width="1900" height="1069" alt="ภาพแพลตฟอร์ม: ผู้ใช้ → IoB (กล้อง พฤติกรรมครูและนักเรียน การใช้สถานที่) → อวตาร AI Conversational → องค์กรแห่งความสุข" loading="lazy"></a><figcaption>ภาพแพลตฟอร์ม: ผู้ใช้ → IoB (กล้อง พฤติกรรมครูและนักเรียน การใช้สถานที่) → อวตาร AI Conversational → องค์กรแห่งความสุข · แตะภาพเพื่อดูขนาดเต็ม</figcaption></figure>
+  <div class="grid3">
+    <div class="card"><h3>อวตาร 3D "น้องปัญญา"</h3><p>ตอบตารางเรียน ตารางสอบ แผนก ตำแหน่งครูจาก IoB และรับฟังความเครียด ด้วยเสียงไทย ปากขยับ และภาษากาย</p></div>
+    <div class="card"><h3>แดชบอร์ดองค์กรแห่งความสุข</h3><p>ดัชนี HOI (/100) แยก 4 ด้าน แนวโน้มรายเดือน และแบบรายงานอารมณ์ตนเองแบบไม่ระบุตัวตน</p></div>
+    <div class="card"><h3>IoB และวิทยาลัยอัจฉริยะ</h3><p>รับรู้ → ทำนาย → อธิบาย (XAI) → ส่งเสริมเชิงบวก แผนผังเซนเซอร์ PM2.5 พลังงาน เวลารอคิว</p></div>
+    <div class="card"><h3>เส้นทางของบุคคล</h3><p>ไทม์ไลน์หนึ่งวันในวิทยาลัย จุดสัมผัสอวตาร และจุดติดตั้งเซนเซอร์ที่ต้องมี</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="p5"><div class="wrap">
+<div class="phd"><span class="pn">5</span><div><div class="pt">ระยะที่ 5 · สร้างโมเดลการจัดการ</div>
+  <div class="inst"><span class="set">ชุดที่ 5</span><div><b>แบบประเมินความเหมาะสมของโมเดลการจัดการวิทยาลัยอาชีวศึกษาอัจฉริยะโดย IoB ด้วยอวตารโอภาปราศรัยสู่องค์กรแห่งความสุข</b><div class="meta"><span>12 ข้อ</span><span>ความเหมาะสม 5 ระดับ</span></div></div></div>
+  <div class="chk"><b>สิ่งที่ผู้เชี่ยวชาญตรวจ</b> ความเหมาะสมของโมเดลที่เชื่อมความพร้อมของตัวแปรต้นกับผลต่อองค์กรแห่งความสุข</div></div></div>
+  <h2>โมเดล PDCA: ปัจจัยนำเข้า → กระบวนการจัดการ → องค์กรแห่งความสุข 4 ด้าน</h2>
+  <p class="lead">ร่างโมเดลจากเล่มวิทยานิพนธ์ ประเมินความเหมาะสมโดยผู้ทรงคุณวุฒิ (Connoisseurship)</p>
+  <figure class="pic"><a href="img/model.jpg" target="_blank" rel="noopener"><img src="img/model.jpg" width="1900" height="997" alt="ภาพร่างโมเดลการจัดการวิทยาลัยอาชีวศึกษาอัจฉริยะฯ สู่องค์กรแห่งความสุข" loading="lazy"></a><figcaption>ภาพร่างโมเดลการจัดการวิทยาลัยอาชีวศึกษาอัจฉริยะฯ สู่องค์กรแห่งความสุข · แตะภาพเพื่อดูขนาดเต็ม</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="p6"><div class="wrap">
+<div class="phd"><span class="pn">6</span><div><div class="pt">ระยะที่ 6 · ทดลองใช้และประเมินองค์กรแห่งความสุข</div>
+  <div class="inst"><span class="set">ชุดที่ 6</span><div><b>แบบประเมินองค์กรแห่งความสุขของวิทยาลัยอาชีวศึกษาอัจฉริยะ (แบบสอบถามผู้ใช้)</b><div class="meta"><span>40 ข้อ</span><span>ระดับความคิดเห็น 5 ระดับ</span></div></div></div><div class="inst"><span class="set">ชุดที่ 7</span><div><b>แบบประเมินความพึงพอใจต่อแพลตฟอร์มและอวตารโอภาปราศรัย (แบบสอบถามผู้ใช้)</b><div class="meta"><span>14 ข้อ</span><span>ความพึงพอใจ 5 ระดับ</span></div></div></div>
+  <div class="chk"><b>สิ่งที่ผู้เชี่ยวชาญตรวจ</b> แบบวัดและตัวชี้วัดที่จะใช้เก็บข้อมูลจริงในวิทยาลัยนำร่อง</div></div></div>
+  <h2>ทดลองใช้ในวิทยาลัยนำร่อง วัดด้วยแบบสอบถามและข้อมูล IoB ก่อน-หลัง</h2>
+  <div class="grid3">
+    <div class="card"><h3>ดัชนี HOI 4 ด้าน</h3><p>คน · กระบวนการ · สถานที่ · หลักการ รวม 15 ตัวชี้วัด จากตัวบ่งชี้ในระยะที่ 2</p></div>
+    <div class="card"><h3>ตัวชี้วัดอวตาร</h3><p>เวลาตอบ อัตราแก้ปัญหาสำเร็จ และอัตราส่งต่อเจ้าหน้าที่</p></div>
+    <div class="card"><h3>เงื่อนไขก่อนเก็บข้อมูล</h3><p>หนังสืออนุญาตจากวิทยาลัย และหนังสือรับรองจริยธรรมการวิจัยในมนุษย์</p></div>
+  </div>
+</div></section>
+
+<style>
+.ioc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600}
+.score{display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.score b{display:grid;place-items:center;font-size:22px;font-family:"Noto Serif Thai",serif;padding:10px}
+.score div{padding:10px 14px;border-bottom:1px solid var(--rule)}
+.score b:nth-of-type(1){background:var(--tealsoft);color:var(--teal)}
+.score b:nth-of-type(3){background:var(--goldsoft)}
+.eq{font-family:ui-monospace,monospace;font-size:17px;background:var(--panel);padding:10px 14px;border-radius:8px}
+@media(max-width:760px){.ioc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ioc"><div class="wrap">
+  <h2>วิธีให้คะแนน: ชุดที่ 1–2 ใช้ IOC ร่วมกับความเหมาะสม ชุดอื่นใช้มาตรวัด 5 ระดับ</h2>
+  <div class="scroll" style="margin-bottom:22px"><table class="stack"><thead><tr><th>ชุด</th><th>ระยะ</th><th>จำนวนข้อ</th><th>มาตรวัด</th></tr></thead><tbody>
+<tr><td data-l="ชุด">1 องค์ประกอบการจัดการ</td><td data-l="ระยะ">1</td><td data-l="จำนวนข้อ">55</td><td data-l="มาตรวัด">IOC (+1/0/−1) + ความเหมาะสม 5 ระดับ</td></tr>
+<tr><td data-l="ชุด">2 ตัวบ่งชี้องค์กรแห่งความสุข</td><td data-l="ระยะ">2</td><td data-l="จำนวนข้อ">19</td><td data-l="มาตรวัด">IOC (+1/0/−1) + ความเหมาะสม 5 ระดับ</td></tr>
+<tr><td data-l="ชุด">3 สถาปัตยกรรมระบบ</td><td data-l="ระยะ">3</td><td data-l="จำนวนข้อ">18</td><td data-l="มาตรวัด">ความเหมาะสม 5 ระดับ</td></tr>
+<tr><td data-l="ชุด">4 แพลตฟอร์มและอวตาร</td><td data-l="ระยะ">4</td><td data-l="จำนวนข้อ">25</td><td data-l="มาตรวัด">ความเหมาะสม 5 ระดับ</td></tr>
+<tr><td data-l="ชุด">5 โมเดลการจัดการ</td><td data-l="ระยะ">5</td><td data-l="จำนวนข้อ">12</td><td data-l="มาตรวัด">ความเหมาะสม 5 ระดับ</td></tr>
+<tr><td data-l="ชุด">6 องค์กรแห่งความสุข (ผู้ใช้)</td><td data-l="ระยะ">6</td><td data-l="จำนวนข้อ">40</td><td data-l="มาตรวัด">ระดับความคิดเห็น 5 ระดับ</td></tr>
+<tr><td data-l="ชุด">7 ความพึงพอใจ (ผู้ใช้)</td><td data-l="ระยะ">6</td><td data-l="จำนวนข้อ">14</td><td data-l="มาตรวัด">ความพึงพอใจ 5 ระดับ</td></tr>
+</tbody></table></div>
+  <div class="ioc">
+    <div>
+      <h3>ขั้นตอนในระบบ tool-kru-ai</h3>
+      <ol class="steps">
+        <li><span>เข้าสู่ระบบที่แท็บ "ผู้เชี่ยวชาญ" ด้วยอีเมลหรือเบอร์โทรศัพท์และรหัสผ่านที่ผู้วิจัยส่งให้</span></li>
+        <li><span>อ่านกรอบแนวคิด ตัวบ่งชี้ และสถาปัตยกรรมในหน้านี้</span></li>
+        <li><span>ให้คะแนนรายข้อและเขียนข้อเสนอแนะ ระบบบันทึกร่างอัตโนมัติ</span></li>
+        <li><span>ลงลายมือชื่ออิเล็กทรอนิกส์บนหน้าจอ แล้วส่งแบบประเมิน</span></li>
+      </ol>
+      <p style="margin-top:14px"><a href="https://tool-kru-ai.vercel.app/">เปิดระบบประเมินเครื่องมือ tool-kru-ai.vercel.app</a></p>
+    </div>
+    <div>
+      <h3>เกณฑ์ IOC (ชุดที่ 1–2)</h3>
+      <div class="score"><b>+1</b><div>แน่ใจว่าข้อคำถาม/ตัวบ่งชี้สอดคล้องกับนิยามหรือวัตถุประสงค์</div><b>0</b><div>ไม่แน่ใจ</div><b>−1</b><div style="border:0">แน่ใจว่าไม่สอดคล้อง</div></div>
+      <div class="eq">IOC = ΣR / N</div>
+      <p class="note">ΣR คือผลรวมคะแนนจากผู้เชี่ยวชาญทุกท่าน N คือจำนวนผู้เชี่ยวชาญ ผ่านเมื่อ IOC ≥ 0.50</p>
+      <h3 style="margin-top:16px">ประเด็นที่ขอให้พิจารณาเป็นพิเศษ</h3>
+      <ul style="margin:0;padding-left:1.2em;font-size:15px">
+        <li>ตัวบ่งชี้วัดตรงกับด้านขององค์กรแห่งความสุขที่กำหนดหรือไม่</li>
+        <li>เทคโนโลยี IoB/IoT ที่เลือกวัดสิ่งที่ตัวบ่งชี้ต้องการได้จริงหรือไม่</li>
+        <li>กลุ่มเป้าหมายและความเหมาะสมด้านจริยธรรมของวิธีเก็บข้อมูล</li>
+        <li>องค์ประกอบของตัวแปรต้นครบถ้วนและไม่ซ้ำซ้อนกัน</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:20px;font-size:14px;color:var(--mute)"><div class="wrap">แยกตามระยะของการวิจัย · ภาพประกอบจากโฟลเดอร์ "ข้อมูลประกอบ" และ "pic-happy" ของเล่มวิทยานิพนธ์ · ข้อมูลในระบบต้นแบบเป็นข้อมูลจำลอง</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FW=[['การจัดการวิทยาลัยอาชีวศึกษา',['การปฏิรูปและยกระดับสู่ยุคดิจิทัล','การบริหารบุคลากร','การบริหารจัดการและการเรียนรู้','การบริหารทรัพยากรและงบประมาณ','ความร่วมมือกับสถานประกอบการ','การประกันคุณภาพและธรรมาภิบาล','การบริหารความเสี่ยงและดิจิทัล']],
+['วิทยาลัยอัจฉริยะ',['โครงสร้างพื้นฐานดิจิทัลและ IoT','แพลตฟอร์มข้อมูลและการวิเคราะห์','การเรียนรู้ด้วยอัจฉริยะ','การบริหารและบริการอัจฉริยะ','การดำรงชีวิต ความปลอดภัย และสุขภาพ','ธรรมาภิบาลและความยั่งยืน']],
+['อินเทอร์เน็ตเชื่อมโยงพฤติกรรม (IoB)',['การรับรู้และเก็บรวบรวมข้อมูลพฤติกรรมในการทำงาน','ปฏิสัมพันธ์การใช้ความรู้','การวิเคราะห์และทำนายพฤติกรรม','การสื่อสารและตอบโต้ด้วย AI (XAI)','การให้บริการพฤติกรรมเชิงบวก','ธรรมาภิบาลข้อมูลและจริยธรรม']],
+['อวตารโอภาปราศรัย',['รูปแบบที่เป็นมิตรและการสื่อสารแบบเสมือน','บุคลิกภาพ พฤติกรรม สังคม และการแสดงอารมณ์','ความสามารถด้านภาษาและการสนทนา','ฐานความรู้และความถูกต้องของคำตอบ','เสียงพูดและภาษาไทย','ความรวดเร็วในการตอบสนอง']]];
+if($('#ivs'))$('#ivs').innerHTML=FW.map((f,i)=>`<div class="iv"><h3><span>${i+1}</span> ${f[0]}</h3><ol>${f[1].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+const DV=[['ด้านคน (People)','อารมณ์ทางบวกในการทำงาน · ปฏิสัมพันธ์ · สุขภาพกาย · ความสัมพันธ์'],['ด้านกระบวนการ (Process)','การจัดการเรียนการสอน · ภาระงาน · ความเร็วในการบริการ · การเรียนรู้และความก้าวหน้า'],['ด้านสถานที่ (Place)','ความสะดวกในการใช้สถานที่ · สภาพแวดล้อม · ความปลอดภัย'],['ด้านหลักการ (Principles)','นโยบาย · ภาวะผู้นำสนับสนุน · ธรรมาภิบาลข้อมูล · การมีส่วนร่วม']];
+if($('#dv'))$('#dv').insertAdjacentHTML('beforeend',DV.map((d,i)=>`<div class="d"><b>${i+1}. ${d[0]}</b><span style="font-size:15px">${d[1]}</span></div>`).join(''));
+
+const IND=[['ด้านคน (People)',[
+['อารมณ์เชิงบวกจากการแสดงออกทางใบหน้า','IoB','กล้อง + การรู้จำอารมณ์จากใบหน้า (Facial Expression Recognition)','นักเรียน ครู บุคลากร ผู้บริหาร'],
+['กิริยาท่าทางและการเคลื่อนไหวที่สะท้อนความผ่อนคลาย/ความตึงเครียด','IoB','กล้อง + การประมาณท่าทาง (Pose Estimation)','นักเรียน ครู บุคลากร'],
+['ปฏิสัมพันธ์กับผู้อื่น (ความถี่การพูดคุย การทำกิจกรรมร่วมกัน)','IoB','กล้อง/Wi-Fi/BLE ตรวจการอยู่ร่วมพื้นที่ + บันทึกการสนทนาบนแพลตฟอร์ม','นักเรียน ครู บุคลากร'],
+['ความผาสุกและสุขภาวะกาย-ใจที่รับรู้','แบบสอบถาม','แบบสอบถามองค์กรแห่งความสุข (ปรับจาก Happinometer/Happy 8)','ครู บุคลากร นักเรียน'],
+['ความสัมพันธ์ที่ดีและการได้รับการยอมรับจากผู้บริหารและเพื่อนร่วมงาน','แบบสอบถาม','แบบสอบถาม + ข้อมูลการยกย่องชมเชยบนแพลตฟอร์ม','ครู บุคลากร']]],
+['ด้านกระบวนการ (Process)',[
+['การเข้าเรียน/เข้าสอนตรงเวลา และความต่อเนื่องของการมาวิทยาลัย','IoB','กล้องรู้จำใบหน้าบริเวณทางเข้าและห้องเรียน','นักเรียน ครู'],
+['ภาระงานและชั่วโมงการทำงานที่สมดุล','IoB','บันทึกเวลาเข้า-ออก + log การใช้ระบบงาน','ครู บุคลากร'],
+['ความรวดเร็วในการได้รับบริการและคำตอบ','IoB','log การสนทนากับอวตาร (เวลาตอบ อัตราแก้ปัญหาสำเร็จ อัตราส่งต่อเจ้าหน้าที่)','นักเรียน ครู บุคลากร'],
+['การได้รับข้อมูลป้อนกลับและการเรียนรู้อย่างต่อเนื่อง','IoB/แบบสอบถาม','log แพลตฟอร์มการเรียนรู้ + แบบสอบถาม','นักเรียน ครู'],
+['ความหมายของงานและความก้าวหน้าในวิชาชีพที่รับรู้','แบบสอบถาม','แบบสอบถามองค์กรแห่งความสุข','ครู บุคลากร']]],
+['ด้านสถานที่ (Place)',[
+['ความสะดวกในการเข้าใช้อาคารสถานที่ (ความหนาแน่น เวลารอ การหาห้องเรียน/บุคคลได้)','IoB','กล้องนับจำนวนคน + Wi-Fi/BLE occupancy + คำถามที่ถามอวตาร','นักเรียน ครู บุคลากร ผู้มาติดต่อ'],
+['คุณภาพสภาพแวดล้อม (อุณหภูมิ ความชื้น แสง เสียง คุณภาพอากาศ PM2.5)','IoT','เซนเซอร์สภาพแวดล้อม','ทุกกลุ่ม'],
+['ความปลอดภัยในพื้นที่วิทยาลัย','IoT/IoB','กล้อง CCTV อัจฉริยะ + ระบบแจ้งเหตุ','ทุกกลุ่ม'],
+['อัตราการใช้พื้นที่การเรียนรู้ โรงฝึกงาน และพื้นที่ส่วนกลาง','IoB','occupancy sensor + ระบบจองห้อง','นักเรียน ครู'],
+['ความพึงพอใจต่อสภาพแวดล้อมและสิ่งอำนวยความสะดวก','แบบสอบถาม','แบบสอบถามองค์กรแห่งความสุข','ทุกกลุ่ม']]],
+['ด้านหลักการ (Principles)',[
+['นโยบาย วิสัยทัศน์ และแผนการสร้างองค์กรแห่งความสุขที่เป็นลายลักษณ์อักษร','เอกสาร','แบบตรวจสอบเอกสาร (แผนพัฒนาสถานศึกษา คำสั่ง ประกาศ)','ผู้บริหาร'],
+['ธรรมาภิบาลข้อมูล ความยินยอม และการคุ้มครองข้อมูลส่วนบุคคล (PDPA)','เอกสาร/IoB','บันทึกการให้ความยินยอม (consent log) + นโยบายข้อมูล','ทุกกลุ่ม'],
+['การมีส่วนร่วมของครู บุคลากร และผู้เรียนในการตัดสินใจ','แบบสอบถาม/IoB','แบบสอบถาม + สถิติการร่วมโหวต/ให้ความเห็นบนแพลตฟอร์ม','ครู บุคลากร นักเรียน'],
+['ความไว้วางใจ ความเคารพความแตกต่าง และวัฒนธรรมการเรียนรู้ร่วมกัน','แบบสอบถาม','แบบสอบถามองค์กรแห่งความสุข','ทุกกลุ่ม']]]];
+const kind=s=>/Io[BT]/.test(s)&&/แบบสอบถาม|เอกสาร/.test(s)?'mix':/Io[BT]/.test(s)?'iob':'q';
+const cls={iob:'c-iob',q:'c-q',mix:'c-mix'};
+let F='all';
+const drawInd=()=>{let n=0;$('#indT tbody').innerHTML=IND.map(([d,rows])=>{const r=rows.map(x=>{n++;return [x,n]}).filter(([x])=>F==='all'||kind(x[1])===F);
+ return r.length?`<tr class="dimrow"><td colspan="4">${d}</td></tr>`+r.map(([x,k])=>`<tr><td data-l="ตัวบ่งชี้">${k}. ${esc(x[0])}</td><td data-l="แหล่งข้อมูล"><span class="chip ${cls[kind(x[1])]}">${esc(x[1])}</span></td><td data-l="วิธีเก็บข้อมูล">${esc(x[2])}</td><td data-l="กลุ่มเป้าหมาย">${esc(x[3])}</td></tr>`).join(''):''}).join('');};
+$('#indF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;document.querySelectorAll('#indF button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawInd();});
+drawInd();
+
+const LY=[[['6 ชั้นผู้ใช้'],['นักเรียน นักศึกษา ครู บุคลากร ผู้บริหาร ผู้ดูแลระบบ','ช่องทาง: เว็บ · LINE OA · คีออสก์อวตาร'],0],
+[['5 ชั้นการจัดการและ','องค์กรแห่งความสุข'],['แดชบอร์ด 4 ด้าน · การแจ้งเตือน','ข้อเสนอแนะต่อผู้บริหาร · วงจร PDCA'],0],
+[['4 ชั้นอวตารโอภาปราศรัย'],['สนทนา: ASR · NLU ไทย · LLM + RAG','แสดงผล: อวตาร 3D · TTS · ภาษากาย'],1],
+[['3 ชั้นข้อมูลและฐานความรู้'],['คลังข้อมูลกลาง · ตารางเรียน/ตารางสอน · ข้อมูลครูและบุคลากร','ระเบียบ คู่มือ · อาคารสถานที่ · ข้อมูลพฤติกรรมนิรนาม'],0],
+[['2 ชั้น IoB'],['รับรู้และเก็บรวบรวม → วิเคราะห์และทำนาย','→ อธิบายผล (XAI) → โน้มน้าวเชิงบวก'],1],
+[['1 ชั้นการรับรู้ (IoT)'],['กล้องรู้จำใบหน้า · กล้องวิเคราะห์ท่าทาง · เซนเซอร์สภาพแวดล้อม','Wi-Fi/BLE beacon · ห้องเรียน/โรงฝึกงานอัจฉริยะ'],0]];
+if($('#archRows'))$('#archRows').innerHTML=LY.map(([nm,dt,hot],i)=>{const y=12+i*76,h=60;
+ return `<rect x="56" y="${y}" width="688" height="${h}" rx="10" fill="${hot?'var(--tealsoft)':'var(--bg)'}" stroke="${hot?'var(--teal)':'var(--rule)'}" stroke-width="${hot?2:1.25}"/>`+
+ `<line x1="262" y1="${y+10}" x2="262" y2="${y+h-10}" stroke="var(--rule)"/>`+
+ nm.map((t,k)=>`<text x="159" y="${y+(nm.length>1?26+k*18:35)}" text-anchor="middle" font-weight="600" fill="var(--ink)">${t}</text>`).join('')+
+ dt.map((t,k)=>`<text x="280" y="${y+26+k*19}" font-size="12.5" fill="var(--ink)">${t}</text>`).join('');}).join('');
+}
+</script>
+</body>
+</html>

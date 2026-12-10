@@ -169,6 +169,8 @@ app.use((req, res, next) => {
   next();
 });
 app.use('/static', express.static(path.join(__dirname, 'public'), { maxAge: 0 }));
+// หน้าสรุปวิทยานิพนธ์สำหรับผู้เชี่ยวชาญ (ไฟล์คงที่ใน public/summary)
+app.get(['/summary', '/summary/'], (req, res) => res.redirect('/static/summary/'));
 // รอให้ฐานข้อมูลพร้อมก่อนตอบคำขอแบบไดนามิก
 app.use((req, res, next) => ready().then(() => next(), next));
 /** ไฟล์แนบเก็บในฐานข้อมูล (ตาราง files) */
