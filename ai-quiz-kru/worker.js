@@ -36,6 +36,8 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 <a href="#pre" data-v="pre">ก่อนเรียน</a>
 <a href="#post" data-v="post">หลังเรียน</a>
 <a href="#game" data-v="game">เกม Prompt ดี / พัง</a>
+<a href="#plan" data-v="plan">ส่งแผน</a>
+<a href="#media" data-v="media">ส่งสื่อ</a>
 </nav>
 </div>
 </header>
@@ -84,6 +86,18 @@ label.nm input{font:16px 'Sarabun',Tahoma,sans-serif;padding:10px 12px;border:2p
 .send h3{font-size:20px;margin-bottom:6px}.send p{margin:0 0 14px;color:var(--soft)}
 .cert{background:var(--card);border:3px solid var(--good);border-radius:18px;padding:18px 20px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .cert h3{font-size:20px;margin-bottom:4px}.cert p{margin:0;color:var(--soft)}
+.fl{display:flex;flex-direction:column;gap:4px;font-weight:600;margin-bottom:14px}
+.fl input,.fl select,.mrow input,.mrow select{font:16px 'Sarabun',Tahoma,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.chks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 16px;margin:6px 0 14px}
+.chks label{display:flex;gap:8px;align-items:center;min-height:36px;font-size:15px}
+.chks input{accent-color:var(--acc);width:18px;height:18px}
+.mrow{border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.mrow .mt{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mrow .mt b{color:var(--accink)}
+.mrow input[type=file]{padding:8px}
+.cur{margin:0;padding-left:20px}
+.ghost.sm{padding:6px 14px}
+.who a{color:var(--accink)}
 </style>
 <main class="wrap">
 <section id="v-quiz"></section>
@@ -120,6 +134,7 @@ label.nm input{font:16px 'Sarabun',Tahoma,sans-serif;padding:10px 12px;border:2p
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 </style>
 <section id="v-game" hidden></section>
+<section id="v-sub" hidden></section>
 </main>
 
 <script>
@@ -200,8 +215,11 @@ function sendBox(kind){
   if(x.sent)return `<div class="send ok"><h3>ส่งคะแนนแล้ว</h3><p>${esc(x.msg||'บันทึกคะแนนเรียบร้อย')}</p></div>`;
   return `<div class="send"><h3>ยังไม่ได้ส่งคะแนน</h3><p>${esc(x.msg)}</p>${x.link?`<a class="primary btn" href="${esc(linkUrl(kind))}" target="_blank" rel="noopener" data-send="${kind}">ส่งคะแนน</a>`:'<p>ระบบจะส่งคะแนนให้อัตโนมัติเมื่อเปิดหน้านี้อีกครั้ง</p>'}</div>`;
 }
+let SUB={loaded:false,plan:null,media:null};
+const NF=[['N1','ปกและหลักสูตรรายวิชา'],['N2','มาตรฐานอาชีพ'],['N3','หน่วยการเรียนรู้'],['N4','ตารางวิเคราะห์หน่วยการเรียนรู้'],['N5','รายละเอียดการเรียนรู้'],['N6','ตารางวิเคราะห์พฤติกรรมการเรียนรู้'],['N7','แผนการจัดการเรียนรู้'],['N8','ใบความรู้'],['N9','ใบงาน'],['N10','ใบกิจกรรม'],['N11','ใบมอบหมายงาน']];
+const MAXF=20*1024*1024;
 function allDone(){return ['pre','post','game'].every(k=>S.p[k].done&&S.p[k].sent)}
-function whoBar(){return `<div class="who"><span>ผู้ทำแบบทดสอบ: <b>${esc(S.me.name)}</b></span></div>`+(allDone()&&!(S.p.post.score>=7)?`<div class="send warn"><h3>ยังรับเกียรติบัตรไม่ได้</h3><p>ต้องได้คะแนนหลังเรียน 7 ข้อขึ้นไป (ท่านได้ ${esc(S.p.post.score)}/10) ต้องทำแบบทดสอบให้ผ่านเกณฑ์ 70% กดปุ่ม “ทำใหม่อีกครั้ง” ในแท็บหลังเรียน</p></div>`:allDone()?`<div class="cert"><div><h3>ทำครบทั้ง 3 รายการแล้ว</h3><p>ดาวน์โหลดเกียรติบัตรของท่านเป็นไฟล์ PDF</p><p class="err" id="certerr"></p></div><button class="primary" id="certbtn">ดาวน์โหลดเกียรติบัตร (PDF)</button></div>`:'')}
+function whoBar(){return `<div class="who"><span>ผู้ทำแบบทดสอบ: <b>${esc(S.me.name)}</b></span></div>`+(allDone()&&!(S.p.post.score>=7)?`<div class="send warn"><h3>ยังรับเกียรติบัตรไม่ได้</h3><p>ต้องได้คะแนนหลังเรียน 7 ข้อขึ้นไป (ท่านได้ ${esc(S.p.post.score)}/10) ต้องทำแบบทดสอบให้ผ่านเกณฑ์ 70% กดปุ่ม “ทำใหม่อีกครั้ง” ในแท็บหลังเรียน</p></div>`:allDone()&&SUB.loaded&&!(SUB.plan&&SUB.media)?`<div class="send warn"><h3>ส่งงานก่อนรับเกียรติบัตร</h3><p>ยังไม่ได้ส่ง ${[SUB.plan?'':'<a href="#plan">แผนการสอน</a>',SUB.media?'':'<a href="#media">สื่อการสอน</a>'].filter(Boolean).join(' และ ')}</p></div>`:allDone()&&SUB.loaded?`<div class="cert"><div><h3>ทำครบทั้ง 3 รายการแล้ว</h3><p>ดาวน์โหลดเกียรติบัตรของท่านเป็นไฟล์ PDF</p><p class="err" id="certerr"></p></div><button class="primary" id="certbtn">ดาวน์โหลดเกียรติบัตร (PDF)</button></div>`:'')}
 function pdfFromJpeg(dataUrl,W,H){
   const bin=atob(dataUrl.split(',')[1]),img=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)img[i]=bin.charCodeAt(i);
   const enc=new TextEncoder(),parts=[],off=[];let len=0;
@@ -244,7 +262,7 @@ function regForm(){
   const kind=S.view;
   return `<div class="reg"><h2>ลงชื่อก่อนเริ่ม</h2>
   <label>ชื่อ-สกุล<input id="rname" value="${esc(S.draft.name)}" autocomplete="name"></label>
-  <label>${CODELABEL[kind]}<input id="ucode" autocomplete="off" autocapitalize="characters"></label>
+  ${CODES[kind]?`<label>${CODELABEL[kind]}<input id="ucode" autocomplete="off" autocapitalize="characters"></label>`:''}
   <p class="err" id="rerr"></p><button class="primary" id="reg" data-k="${kind}">เริ่ม</button></div>`;
 }
 function quizOrder(kind){
@@ -322,13 +340,78 @@ function startTimer(){
     if(g.t<=0){g.pick='late';g.streak=0;clearInterval(tick);persist();renderGame()}
   },200);
 }
-function rerender(){if(S.view==='game')renderGame();else renderQuiz()}
+async function loadSubs(){
+  if(!SHEET_URL||!S.me)return;
+  try{const r=await api({action:'subs',id:S.me.id});if(r.ok){SUB={loaded:true,plan:r.plan,media:r.media};rerender()}}catch(e){}
+}
+const when=t=>t?new Date(t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'';
+const mb=n=>(n/1048576).toFixed(1)+' MB';
+function mrow(i){return `<div class="mrow"><div class="mt"><b>สื่อที่ ${i}</b><select class="mtype" aria-label="ชนิดสื่อ"><option value="link">ลิงก์</option><option value="pdf">ไฟล์ PDF</option></select></div><input class="mtitle" maxlength="120" placeholder="ชื่อสื่อ เช่น วิดีโอสาธิตการวัดแรงดัน" aria-label="ชื่อสื่อ"><button type="button" class="ghost sm mdel" aria-label="ลบรายการนี้">ลบ</button><input class="murl" type="url" maxlength="500" placeholder="https://..." aria-label="ลิงก์สื่อ" style="grid-column:1/-1"><input class="mfile" type="file" accept=".pdf,application/pdf" hidden aria-label="ไฟล์ PDF" style="grid-column:1/-1"></div>`}
+function renderSub(){
+  const box=$('#v-sub');
+  if(!S.me){box.innerHTML=regForm();return}
+  const k=S.view,cur=SUB[k];
+  let h=whoBar();
+  if(!SUB.loaded){box.innerHTML=h+'<p>กำลังโหลด…</p>';return}
+  if(k==='plan'){
+    h+=`<div class="intro"><div><h2>ส่งแผนการจัดการเรียนรู้</h2><p>แผน 1 หน่วย มีแบบฟอร์มครบ N1–N11 รวมเป็นไฟล์เดียว (PDF, Word หรือ ZIP ไม่เกิน 20 MB)</p></div></div>`;
+    if(cur)h+=`<div class="send ok"><h3>ส่งแผนแล้ว</h3><p>${esc(cur.subject)} · ${esc(cur.unit)}<br>${esc(cur.fname)} (${mb(cur.size)}) · ${esc(when(cur.at))}<br>ส่งใหม่ได้ ไฟล์ใหม่จะแทนไฟล์เดิม</p></div>`;
+    h+=`<div class="q"><label class="fl">รายวิชา<input id="psubj" maxlength="120" value="${esc(cur?cur.subject:'')}"></label><label class="fl">ชื่อหน่วยการเรียนรู้<input id="punit" maxlength="120" value="${esc(cur?cur.unit:'')}"></label><label class="fl">ไฟล์แผนการสอน<input id="pfile" type="file" accept=".pdf,.doc,.docx,.zip"></label><p style="margin:0;font-weight:600">ยืนยันว่าในไฟล์มีแบบฟอร์มครบ</p><div class="chks">${NF.map(n=>`<label><input type="checkbox" class="pn" value="${n[0]}"> ${n[0]} ${esc(n[1])}</label>`).join('')}</div><p class="err" id="serr"></p><button class="primary" id="splan">${cur?'ส่งแผนใหม่':'ส่งแผน'}</button></div>`;
+  }else{
+    h+=`<div class="intro"><div><h2>ส่งสื่อการสอน</h2><p>อย่างน้อย 2 สื่อ เป็นลิงก์หรือไฟล์ PDF (ไฟล์ละไม่เกิน 20 MB)</p></div></div>`;
+    if(cur)h+=`<div class="send ok"><h3>ส่งสื่อแล้ว ${cur.items.length} รายการ</h3><ol class="cur">${cur.items.map(m=>`<li>${esc(m.title)} · ${m.type==='link'?`<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">ลิงก์</a>`:esc(m.fname)+' ('+mb(m.size)+')'}</li>`).join('')}</ol><p style="margin-top:8px">${esc(when(cur.at))} · ส่งใหม่ได้ ชุดใหม่จะแทนชุดเดิมทั้งหมด</p></div>`;
+    h+=`<div class="q"><div id="mlist">${mrow(1)}${mrow(2)}</div><button type="button" class="ghost" id="madd">+ เพิ่มสื่อ</button><p class="err" id="serr" style="margin-top:12px!important"></p><button class="primary" id="smedia">${cur?'ส่งสื่อใหม่':'ส่งสื่อ'}</button></div>`;
+  }
+  box.innerHTML=h;
+}
+function renum(){document.querySelectorAll('#mlist .mrow').forEach((r,i)=>{r.querySelector('.mt b').textContent='สื่อที่ '+(i+1)})}
+async function upload(f){
+  const r=await fetch('/api/upload?'+new URLSearchParams({id:S.me.id,fname:f.name}),{method:'POST',body:f,headers:{'content-type':f.type||'application/octet-stream'}});
+  const j=await r.json().catch(()=>({ok:false,msg:'อัปโหลดไม่สำเร็จ'}));
+  if(!j.ok)throw new Error(j.msg||'อัปโหลดไม่สำเร็จ');return j.fid;
+}
+async function sendWork(kind,btn){
+  const er=$('#serr');er.textContent='';
+  const fail=m=>{er.textContent=m;btn.disabled=false;btn.textContent=kind==='plan'?'ส่งแผน':'ส่งสื่อ'};
+  const body={kind,id:S.me.id,name:S.me.name};const files=[];
+  if(kind==='plan'){
+    body.subject=$('#psubj').value.trim();body.unit=$('#punit').value.trim();
+    const f=$('#pfile').files[0];body.n=[...document.querySelectorAll('.pn:checked')].map(x=>x.value);
+    if(!body.subject||!body.unit)return fail('กรอกรายวิชาและชื่อหน่วยการเรียนรู้');
+    if(!f)return fail('ยังไม่ได้เลือกไฟล์แผนการสอน');
+    if(!/\.(pdf|docx?|zip)$/i.test(f.name))return fail('ไฟล์แผนต้องเป็น PDF, Word หรือ ZIP');
+    if(f.size>MAXF)return fail('ไฟล์ใหญ่เกิน 20 MB');
+    if(body.n.length<NF.length)return fail('ติ๊กยืนยันให้ครบ N1–N11');
+    files.push([body,'fid',f]);
+  }else{
+    const rows=[...document.querySelectorAll('#mlist .mrow')];body.items=[];
+    if(rows.length<2)return fail('ต้องมีสื่ออย่างน้อย 2 รายการ');
+    for(const [i,r] of rows.entries()){
+      const it={title:r.querySelector('.mtitle').value.trim(),type:r.querySelector('.mtype').value};
+      if(!it.title)return fail('สื่อที่ '+(i+1)+': กรอกชื่อสื่อ');
+      if(it.type==='link'){it.url=r.querySelector('.murl').value.trim();if(!/^https?:\/\/\S+$/i.test(it.url))return fail('สื่อที่ '+(i+1)+': ลิงก์ต้องขึ้นต้นด้วย https://')}
+      else{const f=r.querySelector('.mfile').files[0];if(!f)return fail('สื่อที่ '+(i+1)+': ยังไม่ได้เลือกไฟล์ PDF');if(!/\.pdf$/i.test(f.name))return fail('สื่อที่ '+(i+1)+': ต้องเป็นไฟล์ PDF');if(f.size>MAXF)return fail('สื่อที่ '+(i+1)+': ไฟล์ใหญ่เกิน 20 MB');files.push([it,'fid',f])}
+      body.items.push(it);
+    }
+  }
+  btn.disabled=true;
+  try{
+    for(const [i,[o,key,f]] of files.entries()){btn.textContent='กำลังอัปโหลดไฟล์ '+(i+1)+'/'+files.length+'…';o[key]=await upload(f)}
+    btn.textContent='กำลังบันทึก…';
+    const r=await fetch('/api/submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({ok:false,msg:'ส่งไม่สำเร็จ'}));
+    if(!j.ok)return fail(j.msg||'ส่งไม่สำเร็จ');
+    SUB[kind]=j.sub;renderSub();scrollTo({top:0,behavior:'smooth'});
+  }catch(e){fail(e.message||'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง')}
+}
+function rerender(){if(S.view==='game')renderGame();else if(S.view==='plan'||S.view==='media')renderSub();else renderQuiz()}
 function show(){
-  const v=['pre','post','game'].includes(location.hash.slice(1))?location.hash.slice(1):S.view;
+  const v=['pre','post','game','plan','media'].includes(location.hash.slice(1))?location.hash.slice(1):S.view;
   S.view=v;
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('#v-quiz').hidden=v==='game';$('#v-game').hidden=v!=='game';
-  if(v==='game'){renderGame();const g=S.p.game.st;if(S.me&&g&&g.pick==null&&!S.p.game.done)startTimer()}else{clearInterval(tick);renderQuiz()}
+  const sub=v==='plan'||v==='media';
+  $('#v-quiz').hidden=v==='game'||sub;$('#v-game').hidden=v!=='game';$('#v-sub').hidden=!sub;
+  if(sub){clearInterval(tick);renderSub()}else if(v==='game'){renderGame();const g=S.p.game.st;if(S.me&&g&&g.pick==null&&!S.p.game.done)startTimer()}else{clearInterval(tick);renderQuiz()}
 }
 
 document.addEventListener('change',e=>{
@@ -336,18 +419,19 @@ document.addEventListener('change',e=>{
   if(m&&S.me){const x=S.p[S.view];if(x.done)return;x.ans[+m[1]]=+e.target.value;persist();const n=Object.keys(x.ans).length;const p=document.querySelector('.prog');if(p)p.textContent='ตอบแล้ว '+n+'/10 ข้อ';const b=$('#send');if(b&&n===10){b.disabled=false;b.style.opacity=1}}
 });
 document.addEventListener('input',e=>{if(e.target.id==='rname')S.draft.name=e.target.value});
+document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('mtype')){const r=e.target.closest('.mrow'),pdf=e.target.value==='pdf';r.querySelector('.murl').hidden=pdf;r.querySelector('.mfile').hidden=!pdf}});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-send]');
   if(a){const x=S.p[a.dataset.send];x.sent=true;x.msg='เปิดแท็บส่งคะแนนแล้ว ตรวจว่าขึ้นข้อความ “บันทึกเรียบร้อย”';persist();setTimeout(rerender,300);return}
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='reg'){
-    const k=t.dataset.k, name=S.draft.name.trim().replace(/\s+/g,' '), v=($('#ucode').value||'').trim().toUpperCase();
+    const k=t.dataset.k, name=S.draft.name.trim().replace(/\s+/g,' '), v=(($('#ucode')||{}).value||'').trim().toUpperCase();
     if(name.length<2){$('#rerr').textContent='กรอกชื่อ-สกุล';return}
-    if(v!==CODES[k].toUpperCase()){$('#rerr').textContent='รหัสไม่ถูกต้อง';return}
+    if(CODES[k]&&v!==CODES[k].toUpperCase()){$('#rerr').textContent='รหัสไม่ถูกต้อง';return}
     const id=name.replace(/\s+/g,'');
     S.me={id,name};S.p=store.get('aiplan-p-'+id)||blank();
-    if(!(k==='post'&&!S.p.pre.done))S.p[k].open=true;
-    persist();show();syncStatus();
+    if(CODES[k]&&!(k==='post'&&!S.p.pre.done))S.p[k].open=true;
+    SUB={loaded:false,plan:null,media:null};persist();show();syncStatus();loadSubs();
   }
   else if(t.id==='unlock'){
     const k=t.dataset.k,inp=$('#ucode'),v=(inp?inp.value:'').trim().toUpperCase();
@@ -355,7 +439,7 @@ document.addEventListener('click',e=>{
   }
   else if(t.id==='send'){const k=S.view,x=S.p[k];if(x.done||Object.keys(x.ans).length<10)return;x.done=true;x.score=score(k);persist();renderQuiz();scrollTo({top:0,behavior:'smooth'});submit(k)}
   else if(t.id==='resend'){submit(t.dataset.k)}
-  else if(t.id==='certbtn'){makeCert(t)} else if(t.id==='retake'){const x=S.p.post;if(!(x.done&&x.sent&&x.score<7))return;S.p.post={...blankOne(),open:true};persist();renderQuiz();scrollTo({top:0,behavior:'smooth'})}
+  else if(t.id==='certbtn'){makeCert(t)} else if(t.id==='splan'){sendWork('plan',t)} else if(t.id==='smedia'){sendWork('media',t)} else if(t.id==='madd'){const l=$('#mlist');if(l.children.length>=10)return;l.insertAdjacentHTML('beforeend',mrow(l.children.length+1))} else if(t.classList.contains('mdel')){const l=$('#mlist');if(l.children.length<=2){$('#serr').textContent='ต้องมีสื่ออย่างน้อย 2 รายการ';return}t.closest('.mrow').remove();renum()} else if(t.id==='retake'){const x=S.p.post;if(!(x.done&&x.sent&&x.score<7))return;S.p.post={...blankOne(),open:true};persist();renderQuiz();scrollTo({top:0,behavior:'smooth'})}
   else if(t.id==='gstart'){if(S.p.game.st||S.p.game.done)return;S.p.game.st={r:0,score:0,streak:0,right:0,t:15,pick:null,last:0,goodLeft:GAME.map((_,i)=>((i*7+3)%5)%2===0)};persist();renderGame();startTimer()}
   else if(t.id==='gnext'){const G=S.p.game,g=G.st;g.r++;g.t=15;g.pick=null;
     if(g.r>=GAME.length){G.done=true;G.score=g.score;G.right=g.right}
@@ -397,6 +481,9 @@ button.ghost{background:transparent;border:2px solid #E3DDD0}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #E3DDD0;white-space:nowrap}
+#subs td{white-space:normal;vertical-align:top;min-width:140px}
+#subs a{color:#A84E14}
+button.sm{padding:4px 12px;min-height:36px;font-size:14px}
 th{background:#16233A;color:#F6F4EE;font-family:'Prompt',Tahoma,sans-serif;font-weight:600}
 .up{color:#1E6F65;font-weight:600}.down{color:#B0392C;font-weight:600}
 .err{color:#B0392C}
@@ -417,8 +504,9 @@ button.danger{background:#B0392C;color:#FFFDF8}
 <div class="stats" id="stats"></div>
 <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:20px">คะแนนรายคน</h2><div class="row"><button class="ghost" id="reload">รีเฟรช</button><button id="csv">ดาวน์โหลด CSV</button></div></div><div class="scroll"><table id="tbl"></table></div></div>
 <p class="msg" id="msg"></p>
+<div class="card"><h2 style="font-size:20px;margin-bottom:10px">งานที่ส่ง (แผนการสอนและสื่อการสอน)</h2><div class="scroll"><table id="subs"></table></div></div>
 <div class="card"><h2 style="font-size:20px;margin-bottom:10px">การส่งที่ถูกปฏิเสธ</h2><div class="scroll"><table id="rej"></table></div></div>
-<div class="card"><h2 style="font-size:20px;margin-bottom:6px">ล้างข้อมูลทั้งหมด</h2><p style="margin:0 0 10px">ลบคะแนนและการส่งที่ถูกปฏิเสธของทุกคน ใช้เมื่อเริ่มรุ่นอบรมใหม่ ลบแล้วกู้คืนไม่ได้ ควรดาวน์โหลด CSV ก่อน</p><button class="danger" id="wipe">ล้างข้อมูลทั้งหมด</button></div>
+<div class="card"><h2 style="font-size:20px;margin-bottom:6px">ล้างข้อมูลทั้งหมด</h2><p style="margin:0 0 10px">ลบคะแนน งานที่ส่ง และการส่งที่ถูกปฏิเสธของทุกคน ใช้เมื่อเริ่มรุ่นอบรมใหม่ ลบแล้วกู้คืนไม่ได้ ควรดาวน์โหลด CSV ก่อน</p><button class="danger" id="wipe">ล้างข้อมูลทั้งหมด</button></div>
 </div>
 </main>
 <div class="dlg" id="dlg" hidden><div class="card"><h2 style="font-size:20px;margin-bottom:6px" id="dt"></h2><p id="dd" style="margin:0"></p><div class="chk" id="dk"></div><p class="err" id="de"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="dc">ยกเลิก</button><button class="danger" id="dy">ลบ</button></div></div></div>
@@ -440,9 +528,17 @@ function render(){
   const list=Object.values(P).sort((a,b)=>a.name.localeCompare(b.name,'th'));
   const pre=list.filter(p=>p.pre!=null),post=list.filter(p=>p.post!=null),both=list.filter(p=>p.pre!=null&&p.post!=null),game=list.filter(p=>p.game!=null);
   const avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'–';
-  $('#stats').innerHTML=[['ผู้เข้าอบรม',list.length],['ทำก่อนเรียน',pre.length],['ทำหลังเรียน',post.length],['เฉลี่ยก่อนเรียน',avg(pre.map(p=>p.pre))],['เฉลี่ยหลังเรียน',avg(post.map(p=>p.post))],['พัฒนาการเฉลี่ย',both.length?((both.reduce((s,p)=>s+p.post-p.pre,0)/both.length)>=0?'+':'')+(both.reduce((s,p)=>s+p.post-p.pre,0)/both.length).toFixed(1):'–'],['เล่นเกม',game.length]].map(([l,v])=>`<div class="card stat" style="margin:0"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
+  $('#stats').innerHTML=[['ผู้เข้าอบรม',list.length],['ทำก่อนเรียน',pre.length],['ทำหลังเรียน',post.length],['เฉลี่ยก่อนเรียน',avg(pre.map(p=>p.pre))],['เฉลี่ยหลังเรียน',avg(post.map(p=>p.post))],['พัฒนาการเฉลี่ย',both.length?((both.reduce((s,p)=>s+p.post-p.pre,0)/both.length)>=0?'+':'')+(both.reduce((s,p)=>s+p.post-p.pre,0)/both.length).toFixed(1):'–'],['เล่นเกม',game.length],['ส่งแผน',(data.subs||[]).filter(s=>s.kind==='plan').length],['ส่งสื่อ',(data.subs||[]).filter(s=>s.kind==='media').length]].map(([l,v])=>`<div class="card stat" style="margin:0"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
   $('#tbl').innerHTML='<tr><th>ชื่อ-สกุล</th><th>ก่อนเรียน (10)</th><th>หลังเรียน (10)</th><th>พัฒนาการ</th><th>คะแนนเกม</th><th>จัดการ</th></tr>'+list.map(p=>{const d=p.pre!=null&&p.post!=null?p.post-p.pre:null;return `<tr><td>${esc(p.name)}</td><td>${esc(p.pre??'–')}</td><td>${esc(p.post??'–')}</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'–':(d>0?'+':'')+d}</td><td>${esc(p.game??'–')}</td><td><button class="del" data-id="${esc(p.id)}">ลบ</button></td></tr>`}).join('')+(list.length?'':'<tr><td colspan="6">ยังไม่มีข้อมูล</td></tr>');
   $('#rej').innerHTML='<tr><th>เวลา</th><th>รายการ</th><th>ชื่อ-สกุล</th><th>คะแนน</th><th>เหตุผล</th></tr>'+(data.rejects.length?data.rejects.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString('th-TH'))}</td><td>${esc({pre:'ก่อนเรียน',post:'หลังเรียน',game:'เกม'}[r.kind]||r.kind)}</td><td>${esc(r.name)}</td><td>${esc(r.score)}</td><td>${esc(r.reason)}</td></tr>`).join(''):'<tr><td colspan="5">ไม่มี</td></tr>');
+  const W={};(data.subs||[]).forEach(s=>{const w=W[s.id]||(W[s.id]={id:s.id,name:s.name});w[s.kind]={...JSON.parse(s.data),at:s.at}});
+  const wl=Object.values(W).sort((a,b)=>a.name.localeCompare(b.name,'th'));window._W=W;
+  const t=x=>x?new Date(x).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'';
+  const fb=(fid,fn,lab)=>`<button class="ghost sm" data-fid="${esc(fid)}" data-fn="${esc(fn)}">${esc(lab)}</button>`;
+  $('#subs').innerHTML='<tr><th>ชื่อ-สกุล</th><th>แผนการสอน (N1–N11)</th><th>สื่อการสอน</th><th>จัดการ</th></tr>'+(wl.length?wl.map(w=>{
+    const pl=w.plan?`${esc(w.plan.subject)}<br>${esc(w.plan.unit)}<br>${fb(w.plan.fid,w.plan.fname,'ดาวน์โหลดแผน')}<br><small>${esc(t(w.plan.at))}</small>`:'<span class="down">ยังไม่ส่ง</span>';
+    const md=w.media?w.media.items.map((m,i)=>`${i+1}. ${esc(m.title)} `+(m.type==='link'?`<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์</a>`:fb(m.fid,m.fname,'PDF'))).join('<br>')+`<br><small>${esc(t(w.media.at))}</small>`:'<span class="down">ยังไม่ส่ง</span>';
+    return `<tr><td>${esc(w.name)}</td><td>${pl}</td><td>${md}</td><td><button class="del" data-wid="${esc(w.id)}">ลบ</button></td></tr>`}).join(''):'<tr><td colspan="4">ยังไม่มีงานส่ง</td></tr>');
   window._list=list;
 }
 function csv(){
@@ -456,7 +552,7 @@ $('#go').addEventListener('click',()=>{key=$('#key').value;load()});
 $('#key').addEventListener('keydown',e=>{if(e.key==='Enter'){key=$('#key').value;load()}});
 $('#reload').addEventListener('click',load);
 $('#csv').addEventListener('click',csv);
-const KN={pre:'ก่อนเรียน',post:'หลังเรียน',game:'เกม'};
+const KN={pre:'ก่อนเรียน',post:'หลังเรียน',game:'เกม',plan:'แผนการสอน',media:'สื่อการสอน'};
 let pending=null;
 function ask(title,desc,kinds,onyes){
   $('#dt').textContent=title;$('#dd').textContent=desc;$('#de').textContent='';
@@ -474,6 +570,13 @@ async function del(body){
   $('#msg').textContent=j.ok?j.msg:'';if(!j.ok)$('#err').textContent=j.msg||'ลบไม่สำเร็จ';
   await load();
 }
+$('#subs').addEventListener('click',async e=>{
+  const f=e.target.closest('button[data-fid]');
+  if(f){const lab=f.textContent;f.disabled=true;f.textContent='กำลังดาวน์โหลด…';try{const r=await fetch('/api/admin/file?fid='+encodeURIComponent(f.dataset.fid),{headers:{'x-admin-key':key}});if(!r.ok)throw 0;const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.dataset.fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(x){$('#err').textContent='ดาวน์โหลดไม่สำเร็จ'}f.disabled=false;f.textContent=lab;return}
+  const b=e.target.closest('button[data-wid]');if(!b)return;
+  const w=window._W[b.dataset.wid];if(!w)return;
+  ask('ลบงานของ '+w.name,'เลือกรายการที่จะลบ ผู้เข้าอบรมส่งใหม่ได้ ลบแล้วกู้คืนไม่ได้',['plan','media'].filter(k=>w[k]),ks=>del({id:w.id,kinds:ks}));
+});
 $('#tbl').addEventListener('click',e=>{
   const b=e.target.closest('button.del');if(!b)return;
   const p=window._list.find(x=>x.id===b.dataset.id);if(!p)return;
@@ -508,10 +611,19 @@ async function api(request, env) {
     rows.results.forEach(r => { out[r.kind] = r.score; });
     return json(out);
   }
+  if (p.get('action') === 'subs') {
+    if (!id) return json({ ok: false, msg: 'ไม่พบชื่อ' });
+    const rows = (await db.prepare('SELECT kind, data, at FROM subs WHERE id = ?').bind(id).all()).results;
+    const out = { ok: true, plan: null, media: null };
+    rows.forEach(r => { out[r.kind] = { ...JSON.parse(r.data), at: r.at }; });
+    return json(out);
+  }
   if (p.get('action') === 'cert') {
     if (!id) return json({ ok: false, msg: 'ไม่พบชื่อ' });
     const rows = (await db.prepare('SELECT kind, name, score FROM scores WHERE id = ?').bind(id).all()).results;
     if (!['pre', 'post', 'game'].every(k => rows.some(r => r.kind === k))) return json({ ok: false, msg: 'ต้องทำครบทั้ง 3 รายการก่อน' });
+    const sk = (await db.prepare('SELECT kind FROM subs WHERE id = ?').bind(id).all()).results.map(r => r.kind);
+    if (!sk.includes('plan') || !sk.includes('media')) return json({ ok: false, msg: 'ต้องส่งแผนการสอนและสื่อการสอนก่อนจึงจะรับเกียรติบัตรได้' });
     const pr = rows.find(r => r.kind === 'post'); if (!pr || pr.score < 7) return json({ ok: false, msg: 'คะแนนหลังเรียนต้องได้ 7 ข้อขึ้นไปจึงจะรับเกียรติบัตรได้' }); const name = (rows.find(r => r.kind === 'pre') || rows[0]).name;
     await db.prepare('INSERT OR IGNORE INTO certs (id, name, no, at) SELECT ?, ?, COALESCE(MAX(no), 1185) + 1, ? FROM certs').bind(id, name, new Date().toISOString()).run();
     const c = await db.prepare('SELECT name, no FROM certs WHERE id = ?').bind(id).first();
@@ -537,7 +649,8 @@ async function admin(request, env) {
   if (k !== env.ADMIN_KEY) return json({ ok: false, msg: 'รหัสผ่านไม่ถูกต้อง' }, 403);
   const rows = await env.DB.prepare('SELECT kind, id, name, score, max, detail, at FROM scores ORDER BY at').all();
   const rej = await env.DB.prepare('SELECT at, kind, id, name, score, reason FROM rejects ORDER BY at DESC LIMIT 200').all();
-  return json({ ok: true, rows: rows.results, rejects: rej.results });
+  const subs = await env.DB.prepare('SELECT id, kind, name, data, at FROM subs ORDER BY at').all();
+  return json({ ok: true, rows: rows.results, rejects: rej.results, subs: subs.results });
 }
 async function adminDelete(request, env) {
 if (!env.ADMIN_KEY) return json({ ok: false, msg: 'ยังไม่ได้ตั้งรหัสผ่านผู้ดูแล (ADMIN_KEY) ใน Cloudflare' });
@@ -548,18 +661,107 @@ if (b.all === true) {
 const r = await env.DB.prepare('DELETE FROM scores').run();
 await env.DB.prepare('DELETE FROM rejects').run();
 await env.DB.prepare('DELETE FROM certs').run();
+await env.DB.prepare('DELETE FROM subs').run();
+await env.DB.prepare('DELETE FROM files').run();
+await env.DB.prepare('DELETE FROM fmeta').run();
 return json({ ok: true, msg: 'ล้างข้อมูลทั้งหมดแล้ว (' + r.meta.changes + ' รายการ)' });
 }
 const id = clean(b.id);
-const kinds = Array.isArray(b.kinds) ? b.kinds.filter(k => KINDS[k]) : [];
+const kinds = Array.isArray(b.kinds) ? b.kinds.filter(k => KINDS[k] || SUBK[k]) : [];
 if (!id || !kinds.length) return json({ ok: false, msg: 'ไม่ได้เลือกข้อมูลที่จะลบ' });
 let n = 0;
 for (const k of kinds) {
+if (SUBK[k]) { const o = await env.DB.prepare('SELECT data FROM subs WHERE id = ? AND kind = ?').bind(id, k).first(); if (o) { await dropFiles(env.DB, JSON.parse(o.data)); await env.DB.prepare('DELETE FROM subs WHERE id = ? AND kind = ?').bind(id, k).run(); n++; } continue; }
 const r = await env.DB.prepare('DELETE FROM scores WHERE id = ? AND kind = ?').bind(id, k).run();
 n += r.meta.changes;
 }
-if (kinds.length === 3) { await env.DB.prepare('DELETE FROM rejects WHERE id = ?').bind(id).run(); await env.DB.prepare('DELETE FROM certs WHERE id = ?').bind(id).run(); }
-return json({ ok: true, msg: 'ลบแล้ว ' + n + ' รายการ (' + kinds.map(k => KINDS[k]).join(', ') + ')' });
+if (['pre', 'post', 'game'].every(k => kinds.includes(k))) { await env.DB.prepare('DELETE FROM rejects WHERE id = ?').bind(id).run(); await env.DB.prepare('DELETE FROM certs WHERE id = ?').bind(id).run(); }
+return json({ ok: true, msg: 'ลบแล้ว ' + n + ' รายการ (' + kinds.map(k => KINDS[k] || SUBK[k]).join(', ') + ')' });
+}
+const SUBK = { plan: 'แผนการสอน', media: 'สื่อการสอน' };
+const NFORMS = ['N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10', 'N11'];
+const MAXF = 20 * 1024 * 1024, CHUNK = 900000;
+async function dropFiles(db, data) {
+  const ids = [];
+  if (data && data.fid) ids.push(data.fid);
+  if (data && Array.isArray(data.items)) data.items.forEach(x => { if (x.fid) ids.push(x.fid); });
+  for (const f of ids) { await db.prepare('DELETE FROM files WHERE fid = ?').bind(f).run(); await db.prepare('DELETE FROM fmeta WHERE fid = ?').bind(f).run(); }
+}
+async function uploadFile(request, env) {
+  if (request.method !== 'POST') return json({ ok: false, msg: 'ต้องใช้ POST' }, 405);
+  const p = new URL(request.url).searchParams;
+  const id = clean(p.get('id')).replace(/\s+/g, ''), fname = clean(p.get('fname')) || 'file';
+  if (!id) return json({ ok: false, msg: 'ไม่พบชื่อ' });
+  if (!/\.(pdf|docx?|zip)$/i.test(fname)) return json({ ok: false, msg: 'รับเฉพาะไฟล์ PDF, Word หรือ ZIP' });
+  if (Number(request.headers.get('content-length') || 0) > MAXF) return json({ ok: false, msg: 'ไฟล์ใหญ่เกิน 20 MB' });
+  const b = new Uint8Array(await request.arrayBuffer());
+  if (!b.length) return json({ ok: false, msg: 'ไฟล์ว่าง' });
+  if (b.length > MAXF) return json({ ok: false, msg: 'ไฟล์ใหญ่เกิน 20 MB' });
+  const fid = crypto.randomUUID();
+  for (let i = 0, part = 0; i < b.length; i += CHUNK, part++) await env.DB.prepare('INSERT INTO files (fid, part, data) VALUES (?, ?, ?)').bind(fid, part, b.slice(i, i + CHUNK).buffer).run();
+  await env.DB.prepare('INSERT INTO fmeta (fid, id, fname, size, at) VALUES (?, ?, ?, ?, ?)').bind(fid, id, fname, b.length, new Date().toISOString()).run();
+  return json({ ok: true, fid });
+}
+async function submitWork(request, env) {
+  const db = env.DB;
+  if (request.method !== 'POST') return json({ ok: false, msg: 'ต้องใช้ POST' }, 405);
+  const b = await request.json().catch(() => null);
+  if (!b) return json({ ok: false, msg: 'ข้อมูลไม่ถูกต้อง' });
+  const kind = clean(b.kind), name = clean(b.name).replace(/\s+/g, ' '), id = clean(b.id).replace(/\s+/g, '');
+  if (!SUBK[kind] || !id || !name) return json({ ok: false, msg: 'ข้อมูลไม่ครบ' });
+  const meta = async fid => fid ? await db.prepare('SELECT fid, fname, size FROM fmeta WHERE fid = ? AND id = ?').bind(String(fid), id).first() : null;
+  let data;
+  if (kind === 'plan') {
+    const unit = clean(b.unit), subject = clean(b.subject), ns = Array.isArray(b.n) ? b.n.map(String) : [];
+    if (!unit || !subject) return json({ ok: false, msg: 'กรอกรายวิชาและชื่อหน่วยการเรียนรู้' });
+    if (NFORMS.some(n => !ns.includes(n))) return json({ ok: false, msg: 'ต้องยืนยันว่ามีแบบฟอร์มครบ N1–N11' });
+    const m = await meta(b.fid);
+    if (!m) return json({ ok: false, msg: 'ไม่พบไฟล์แผนการสอน อัปโหลดใหม่อีกครั้ง' });
+    data = { subject, unit, fid: m.fid, fname: m.fname, size: m.size };
+  } else {
+    const items = Array.isArray(b.items) ? b.items : [];
+    if (items.length < 2 || items.length > 10) return json({ ok: false, msg: 'ต้องมีสื่ออย่างน้อย 2 รายการ (ไม่เกิน 10)' });
+    const out = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i] || {}, title = clean(it.title);
+      if (!title) return json({ ok: false, msg: 'สื่อที่ ' + (i + 1) + ': กรอกชื่อสื่อ' });
+      if (it.type === 'link') {
+        const url = String(it.url || '').trim().slice(0, 500);
+        if (!/^https?:\/\/\S+$/i.test(url)) return json({ ok: false, msg: 'สื่อที่ ' + (i + 1) + ': ลิงก์ไม่ถูกต้อง' });
+        out.push({ title, type: 'link', url });
+      } else if (it.type === 'pdf') {
+        const m = await meta(it.fid);
+        if (!m || !/\.pdf$/i.test(m.fname)) return json({ ok: false, msg: 'สื่อที่ ' + (i + 1) + ': ไม่พบไฟล์ PDF อัปโหลดใหม่อีกครั้ง' });
+        out.push({ title, type: 'pdf', fid: m.fid, fname: m.fname, size: m.size });
+      } else return json({ ok: false, msg: 'สื่อที่ ' + (i + 1) + ': ชนิดสื่อไม่ถูกต้อง' });
+    }
+    data = { items: out };
+  }
+  const old = await db.prepare('SELECT data FROM subs WHERE id = ? AND kind = ?').bind(id, kind).first();
+  if (old) {
+    const keep = new Set([data.fid, ...(data.items || []).map(x => x.fid)].filter(Boolean));
+    const od = JSON.parse(old.data);
+    await dropFiles(db, { fid: keep.has(od.fid) ? null : od.fid, items: (od.items || []).filter(x => !keep.has(x.fid)) });
+  }
+  const at = new Date().toISOString();
+  await db.prepare('INSERT OR REPLACE INTO subs (id, kind, name, data, at) VALUES (?, ?, ?, ?, ?)').bind(id, kind, name, JSON.stringify(data), at).run();
+  return json({ ok: true, msg: 'ส่ง' + SUBK[kind] + 'เรียบร้อย', sub: { ...data, at } });
+}
+async function adminFile(request, env) {
+  if (!env.ADMIN_KEY || (request.headers.get('x-admin-key') || '') !== env.ADMIN_KEY) return json({ ok: false, msg: 'รหัสผ่านไม่ถูกต้อง' }, 403);
+  const fid = new URL(request.url).searchParams.get('fid') || '';
+  const m = await env.DB.prepare('SELECT fname, size FROM fmeta WHERE fid = ?').bind(fid).first();
+  if (!m) return json({ ok: false, msg: 'ไม่พบไฟล์' }, 404);
+  const n = Math.ceil(m.size / CHUNK);
+  let part = 0;
+  const stream = new ReadableStream({ async pull(c) {
+    if (part >= n) { c.close(); return; }
+    const r = await env.DB.prepare('SELECT data FROM files WHERE fid = ? AND part = ?').bind(fid, part).first();
+    part++;
+    if (!r) { c.close(); return; }
+    c.enqueue(new Uint8Array(r.data));
+  } });
+  return new Response(stream, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(m.size), 'cache-control': 'no-store' } });
 }
 async function certBg(env) {
   const rows = (await env.DB.prepare('SELECT data FROM assets WHERE name = ? ORDER BY part').bind('certbg').all()).results;
@@ -594,6 +796,9 @@ export default {
 if (path === '/api/admin/delete') return await adminDelete(request, env);
       if (path === '/cert-bg.jpg') return await certBg(env);
       if (path === '/api/certbg-import') return await certImport(request, env);
+      if (path === '/api/upload') return await uploadFile(request, env);
+      if (path === '/api/submit') return await submitWork(request, env);
+      if (path === '/api/admin/file') return await adminFile(request, env);
       if (path === '/admin') return page(ADMIN);
       return page(HTML);
     } catch (e) {

@@ -38,3 +38,30 @@ CREATE TABLE IF NOT EXISTS assets (
   data BLOB,
   PRIMARY KEY (name, part)
 );
+
+-- งานที่ส่ง (plan = แผนการสอน N1–N11, media = สื่อการสอน) คนละ 1 แถวต่อชนิด ข้อมูลอยู่ใน data (JSON)
+CREATE TABLE IF NOT EXISTS subs (
+  id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  name TEXT,
+  data TEXT,
+  at TEXT,
+  PRIMARY KEY (id, kind)
+);
+
+-- ไฟล์ที่อัปโหลด แบ่งเป็นชิ้นละไม่เกิน 900 KB
+CREATE TABLE IF NOT EXISTS files (
+  fid TEXT NOT NULL,
+  part INTEGER NOT NULL,
+  data BLOB,
+  PRIMARY KEY (fid, part)
+);
+
+-- รายละเอียดไฟล์ (เจ้าของ ชื่อไฟล์ ขนาด)
+CREATE TABLE IF NOT EXISTS fmeta (
+  fid TEXT PRIMARY KEY,
+  id TEXT,
+  fname TEXT,
+  size INTEGER,
+  at TEXT
+);
