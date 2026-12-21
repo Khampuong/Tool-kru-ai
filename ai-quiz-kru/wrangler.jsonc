@@ -1,0 +1,16 @@
+{
+  // Worker แยกจากของ tool-kru-ai หลัก: แบบทดสอบก่อน/หลังเรียน เกม Prompt ดี/พัง และเกียรติบัตร
+  // deploy จากโฟลเดอร์นี้: npx wrangler deploy
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ai-quiz-kru",
+  "main": "worker.js",
+  "compatibility_date": "2025-10-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-quiz-scores",
+      "database_id": "6832acab-5686-4593-9689-309db77dccd8"
+    }
+  ]
+  // ADMIN_KEY ตั้งเป็น secret: npx wrangler secret put ADMIN_KEY
+}
