@@ -183,7 +183,7 @@ const blankOne=()=>({ans:{},done:false,score:null,sent:false,open:false,msg:'',b
 const blank=()=>({pre:blankOne(),post:blankOne(),game:{...blankOne(),st:null,right:0}});
 
 let S={view:'pre',me:null,draft:{name:''},p:blank()};
-function persist(){if(S.me)store.set('aiplan-p-'+S.me.id,S.p)}
+function persist(){if(S.me){store.set('aiplan-me',S.me);store.set('aiplan-p-'+S.me.id,S.p)}}
 
 function api(params){
   const u=SHEET_URL+'?'+new URLSearchParams({...params,format:'json'}).toString();
@@ -268,9 +268,9 @@ async function makeCert(btn){
 function codeBox(kind){
   return whoBar()+`<div class="reg"><h2>${LABEL[kind]}</h2><label>${CODELABEL[kind]}<input id="ucode" autocomplete="off" autocapitalize="characters"></label><p class="err" id="uerr"></p><button class="primary" id="unlock" data-k="${kind}">เข้า</button></div>`;
 }
-function regForm(){
+function regForm(){if(S.view!=='pre')return `<div class="lock"><div class="bigl">ลงชื่อ</div><h2>ยังไม่ได้ลงชื่อ</h2><p>ลงชื่อครั้งเดียวที่แท็บแบบทดสอบก่อนเรียน แล้วแท็บหลังเรียน เกม ส่งแผน และส่งสื่อ จะใช้ชื่อนี้ให้อัตโนมัติ</p><a class="primary btn" href="#pre">ไปลงชื่อที่แท็บก่อนเรียน</a></div>`;
   const kind=S.view;
-  return `<div class="reg"><h2>ลงชื่อก่อนเริ่ม</h2>
+  return `<div class="reg"><h2>ลงชื่อ (ครั้งเดียว)</h2><p style="margin:0 0 12px;color:#666">ลงชื่อครั้งเดียว ใช้ต่อได้ทุกแท็บ หลังเรียนและเกมใส่แค่รหัส ส่งแผนและส่งสื่อไม่ต้องใส่อะไรเพิ่ม</p>
   <label>ชื่อ-สกุล<input id="rname" value="${esc(S.draft.name)}" autocomplete="name"></label>
   ${CODES[kind]?`<label>${CODELABEL[kind]}<input id="ucode" autocomplete="off" autocapitalize="characters"></label>`:''}
   <p class="err" id="rerr"></p><button class="primary" id="reg" data-k="${kind}">เริ่ม</button></div>`;
@@ -473,7 +473,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ucode'||e.target.id==='rname')){const b=$('#unlock')||$('#reg');if(b)b.click()}});
-addEventListener('hashchange',show);
+addEventListener('hashchange',show);{const m=store.get('aiplan-me');if(m&&m.id&&m.name){S.me=m;S.p=store.get('aiplan-p-'+m.id)||blank();setTimeout(()=>{syncStatus();loadSubs()},0)}}
 show();
 }
 
