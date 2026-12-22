@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทีเซอร์ Claude AI</title>
+<meta name="claude:search" content="สไลด์นำเสนอแบบโต้ตอบ 7 ฉาก ธีมโรงหนัง เป็นทีเซอร์แนะนำการใช้งาน Claude AI เพื่อชวนเรียนคอร์สถัดไป ผู้ชมกดลองสั่งงาน ทายว่าทำได้หรือไม่ ประกอบคำสั่ง จับผิดคำตอบ AI เช็กชื่อจริงจากมือถือแล้วดูรายชื่อขึ้นบนจอ รับตั๋วตามหัวข้อที่อยากเรียน และโหวตคอร์สที่อยากอบรมพร้อมกราฟผลสด Interactive Thai presentation, course trailer, workshop teaser, live poll.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Chonburi&display=swap">
+<style>
+/* โรงหนัง: ม่านแดง จอขาว ตั๋วเหลือง ชมพูอ่อน เลือดหมูเข้ม */
+:root{color-scheme:light;--red:#b3122a;--deep:#3d0714;--yel:#ffd93b;--pink:#ffd3d8;--ink:#2a0710}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;font-size:clamp(16px,min(.72vw + .85vh + 3px,2.75vh),30px)}
+body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--deep);color:var(--ink);font:1rem/1.6 Anuphan,'Noto Sans Thai',Tahoma,sans-serif;overflow:hidden}
+h1,h2{font-family:Chonburi,Anuphan,Tahoma,serif;font-weight:400;line-height:1.3;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,3rem,72px)}h2{font-size:clamp(30px,2.3rem,56px)}h3{margin:0 0 .3em;font-size:1.15rem;line-height:1.45}p{margin:0 0 .8em}
+button{font:600 1rem/1.4 Anuphan,Tahoma,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:.5rem;padding:.5rem .9rem;min-height:44px;cursor:pointer;text-align:start}
+button:focus-visible{outline:3px solid #0b6bcb;outline-offset:2px}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--g);color:var(--i);position:relative;display:flex}
+.in{margin:auto;width:100%;max-width:92rem;padding:1.2rem max(4vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 3.2rem;align-items:center}
+.screen{background:#fff;color:var(--ink);border-radius:.6rem;padding:1.3rem;box-shadow:0 0 0 .45rem var(--deep);min-height:25rem;display:flex;flex-direction:column}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.sm{font-size:max(13px,.82rem);opacity:.85;margin:auto 0 0;padding-top:.8rem}
+[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.red{--g:var(--red);--i:#fff}.yel{--g:var(--yel);--i:var(--ink)}.pink{--g:var(--pink);--i:var(--ink)}.deep{--g:var(--deep);--i:#fff}
+.go{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+@media(max-width:860px){.in{grid-template-columns:minmax(0,1fr);margin-block:0 auto}.screen{min-height:20rem;margin:.45rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="deck">
+
+<style>
+#s1 .in{position:relative;padding-inline:max(8vw,16px);padding-top:4.5rem}
+.cur{position:absolute;top:0;width:11vw;height:100%;background:repeating-linear-gradient(90deg,#7d0a1b 0,#d42a45 1.3vw,#a81128 1.9vw,#7d0a1b 2.75vw);clip-path:polygon(0 0,100% 0,88% 22%,64% 42%,34% 58%,44% 78%,52% 100%,0 100%)}
+.cur.r{right:0;transform:scaleX(-1)}
+.val{position:absolute;inset:0 0 auto;height:3.6rem;background:radial-gradient(ellipse 50% 100% at 50% 0,#d42a45 0,#a81128 70%,#7d0a1b 91%,var(--yel) 92% 99%,#0000 100%) 0 0/calc(100%/9) 100%}
+@media(max-width:860px){.cur{display:none}.val{background-size:20% 100%;height:2.6rem}#s1 .in{padding-top:3.4rem}}
+.me{align-self:flex-end;background:var(--pink);border-radius:1rem 1rem .2rem 1rem;padding:.6rem 1rem;max-width:88%;margin:1rem 0;min-height:2.8rem}
+.out{animation:up .35s both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.opt{display:grid;gap:.5rem;margin-top:.7rem}.ok{background:#0c6b58!important;color:#fff!important;border-color:#0c6b58!important}.no{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;border-top:1px solid #d9bcc1;padding:.55rem 0}
+.bar{display:flex;gap:4px;margin:.6rem 0}.bar div{background:var(--red);color:#fff;padding:.6rem .5rem;border-radius:.3rem;font-weight:600;text-align:center}.bar div:nth-child(2){background:var(--deep)}.bar div:nth-child(3){background:var(--yel);color:var(--ink)}
+</style>
+<section id="s1" class="red" aria-label="ฉาก 1 เปิดม่าน" data-note="<b>1–2 นาที</b> ถามห้องก่อนว่า “ถ้ามีผู้ช่วยหนึ่งคน งานแรกที่จะสั่งคืออะไร” แล้วให้ผู้เรียนเลือกปุ่ม กดควิซให้ทั้งห้องช่วยกันตอบ จุดที่อยากให้เห็นคือ ผลลัพธ์เป็นชิ้นงาน ไม่ใช่แค่ข้อความ"><i class="cur"></i><i class="cur r"></i><i class="val"></i><div class="in">
+<div><h1>คุณเพิ่งเห็น Claude แค่ตัวอย่าง</h1><p>อีกไม่กี่นาทีนี้ ลองสั่งงาน ทายผล และจับผิด AI ด้วยตัวเอง แล้วเลือกคอร์สถัดไปที่อยากเรียน</p>
+<p><b>จะให้ทำอะไรก่อนดี</b></p><div class="row" id="jobs"></div></div>
+<div class="screen"><div class="me" id="ask"></div><div id="res" aria-live="polite"></div><p class="sm">หน้าจอจำลอง ผลลัพธ์เตรียมไว้ล่วงหน้า</p></div>
+</div></section>
+
+<style>
+#s2 .screen{align-items:center;justify-content:center;text-align:center}
+#q{font-size:1.65rem;line-height:1.55;font-weight:700;margin:.4rem 0 1.2rem;text-wrap:balance}
+#s2 .row{justify-content:center}#s2 .vote{font-size:1.25rem;padding:.7rem 1.6rem}
+#why{min-height:5.6rem;margin:1.1rem 0 0;max-width:34rem}
+.pips{display:flex;gap:.4rem;margin-top:1rem}.pips i{width:2.2rem;height:.7rem;border-radius:.35rem;border:2px solid var(--ink)}.pips .ok{border-color:#0c6b58}
+</style>
+<section id="s2" class="yel" aria-label="ฉาก 2 ทายใจ Claude" data-note="<b>2 นาที</b> ให้ทั้งห้องยกมือก่อนกดเฉลยทุกข้อ ถามคนที่ตอบต่างจากเพื่อนว่า “คิดจากอะไร” ข้อที่ตอบว่าไม่ได้คือสะพานไปฉากจับผิด"><div class="in">
+<div><h2>ทำได้ หรือทำไม่ได้</h2><p>ยกมือทายพร้อมกันทั้งห้อง แล้วค่อยกดเฉลย</p><p>ทายถูก <b id="score">0</b> จาก <span id="tot"></span> ข้อ</p><div class="pips" id="pips"></div></div>
+<div class="screen"><div id="q" aria-live="polite"></div><div class="row"><button class="vote" id="yes">ทำได้</button><button class="vote" id="nope">ทำไม่ได้</button></div><p id="why" aria-live="polite"></p><button id="nextq" class="go">ข้อต่อไป</button></div>
+</div></section>
+
+<style>
+.tog{display:grid;gap:.6rem}.tog button{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.6rem;align-items:center}
+.tog button::before{content:"+";font-size:1.4rem;line-height:1}.tog [aria-pressed=true]::before{content:"✓"}
+.tog span{font-weight:400}
+#prompt{background:var(--pink);border-radius:.5rem;padding:.7rem 1rem;margin-bottom:1rem}#prompt mark{background:var(--yel);color:inherit;padding:0 .15em}
+#sheet ol{margin:.3rem 0;padding-inline-start:1.5rem}#sheet li{margin:.25rem 0}.meta{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;border-block:2px solid var(--ink);padding:.35rem 0;margin:.4rem 0}
+.new{animation:up .35s both}
+.rub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:.6rem}.rub div{background:var(--deep);color:#fff;border-radius:.3rem;padding:.45rem .6rem}
+</style>
+<section id="s3" class="pink" aria-label="ฉาก 3 เติมคำสั่ง" data-note="<b>3 นาที</b> เริ่มจากปิดทุกปุ่ม อ่านใบงานที่ได้ แล้วถามว่า “เอาไปใช้สอนได้เลยไหม” จากนั้นเปิดทีละปุ่มและให้ผู้เรียนบอกว่าอะไรเปลี่ยน ทิ้งท้ายว่าการเขียนระบบก็ใช้หลักเดียวกัน คือบอกให้ชัดว่าใครใช้ ใช้ทำอะไร และต้องเห็นอะไร"><div class="in">
+<div><h2>คำสั่งชัดขึ้น งานก็ตรงขึ้น</h2><p>กดเติมทีละส่วน แล้วดูใบงานทางจอเปลี่ยนไป</p><div class="tog" id="tog"></div></div>
+<div class="screen"><div id="prompt" aria-live="polite"></div><div id="sheet"></div><p class="sm">ใบงานตัวอย่าง จำลองผลลัพธ์</p></div>
+</div></section>
+
+<style>
+#lines{display:grid;gap:.6rem}#lines button{font-weight:400;border-color:#d9bcc1;padding:.8rem 1rem}
+#verdict{margin:1rem 0 0;min-height:5rem}
+</style>
+<section id="s4" class="deep" aria-label="ฉาก 4 จับผิด AI" data-note="<b>2 นาที</b> ให้เวลาอ่านเงียบ ๆ 20 วินาที แล้วโหวตประโยคที่ต้องสงสัย ย้ำว่า AI เขียนผิดได้อย่างมั่นใจ และคนที่รับผิดชอบเนื้อหาคือเรา"><div class="in">
+<div><h2>มีหนึ่งประโยคที่เชื่อไม่ได้</h2><p>สมมติว่า AI ตอบเรื่องความปลอดภัยออนไลน์มาแบบนี้ อ่านลื่นทุกบรรทัด แต่มีบรรทัดหนึ่งผิด</p><p><b>คุณจะกดบรรทัดไหน</b></p></div>
+<div class="screen"><div id="lines"></div><div id="verdict" aria-live="polite"></div><p class="sm">คำตอบนี้แต่งขึ้นเพื่อฝึกตรวจสอบ</p></div>
+</div></section>
+
+<style>
+#steps{display:grid;gap:.5rem}#steps button{font-weight:400}#steps b{display:block}
+#s5 #steps [aria-pressed=true]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+#app h3{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}#app h3 span{font-weight:400;font-size:.9rem}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem;align-items:center;border-top:1px solid #d9bcc1;padding:.3rem 0}
+.st small{display:inline-block;background:var(--yel);border-radius:.3rem;padding:0 .5rem;font-size:max(13px,.8rem);font-weight:600;margin-inline-start:.4rem}
+.st .row{gap:.3rem;flex-wrap:nowrap}.st button{padding:.2rem .75rem;border-color:#d9bcc1}
+.st .on0{background:#0c6b58;color:#fff;border-color:#0c6b58}.st .on1{background:var(--yel);border-color:var(--yel)}.st .on2{background:var(--red);color:#fff;border-color:var(--red)}
+#sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:.2rem 0 .6rem}#sum div{background:var(--pink);border-radius:.3rem;padding:.2rem .6rem}#sum b{font-size:1.5rem;line-height:1.3;margin-inline-end:.3rem}
+#rep{background:var(--pink);border-radius:.4rem;padding:.6rem .9rem;margin-top:.5rem}
+#ci{margin:0 0 1rem}#ci label{font-weight:600;display:block;margin-bottom:.3rem}#ci input,#other{flex:1 1 12rem;font:400 1.05rem/1.4 Anuphan,Tahoma,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:.5rem;padding:.6rem .9rem;min-height:44px}#ci input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}#ci .go{flex:none}#cmsg{min-height:1.6em;margin:.4rem 0 0}
+#roster{max-height:15rem;overflow-y:auto}.st time{font-size:max(13px,.8rem);opacity:.75;margin-inline-start:.5rem}.wait{background:var(--pink);border-radius:.4rem;padding:.8rem 1rem;margin:.6rem 0}
+@media(max-width:480px){.st{grid-template-columns:minmax(0,1fr)}#sum b{display:block}}
+</style>
+<section id="s5" class="red" aria-label="ฉาก 5 เขียนระบบ" data-note="<b>3 นาที</b> ให้ผู้ฟังเปิดลิงก์นี้บนมือถือ ไปที่ฉากนี้ แล้วพิมพ์ชื่อเล่นกดเช็กชื่อ ชื่อจะขึ้นบนจอภายในไม่กี่วินาที จากนั้นกดคำสั่งทีละข้อให้เห็นระบบโตขึ้น ลองกดสายหรือขาดให้บางคนแล้วดูยอดเปลี่ยน ย้ำว่าระบบจริงต้องคิดเรื่องที่เก็บข้อมูลและข้อมูลส่วนบุคคลของนักเรียนด้วย"><div class="in">
+<div><h2>ตัวอย่างคอร์ส สร้างระบบใช้เอง</h2><p>เช็กชื่อจริงจากมือถือของคุณ แล้วดูระบบโตขึ้นทีละคำสั่ง</p>
+<form id="ci"><label for="cname">ชื่อเล่นของคุณ</label><div class="row"><input id="cname" maxlength="40" autocomplete="nickname" placeholder="เช่น ครูนก"><button class="go">เช็กชื่อ</button></div><p id="cmsg" aria-live="polite"></p></form>
+<div id="steps"></div></div>
+<div class="screen"><div id="app"></div><p class="sm">ชื่อที่พิมพ์จะขึ้นบนจอนี้และเก็บไว้ให้วิทยากร ใช้ชื่อเล่นได้ ปุ่มมา สาย ขาด เปลี่ยนเฉพาะบนจอนี้</p></div>
+</div></section>
+
+<style>
+.ticket{background:var(--red);color:#fff;border-radius:.8rem;display:grid;grid-template-columns:minmax(0,1fr) 5.2rem;position:relative}
+.ticket>div{padding:1.5rem}.stub{border-inline-start:3px dashed var(--yel);display:grid;place-items:center;padding:.5rem!important}
+.stub b{writing-mode:vertical-rl;font:400 1.35rem/1.3 Chonburi,Tahoma,serif;color:var(--yel);white-space:nowrap}
+.ticket::before,.ticket::after{content:"";position:absolute;right:calc(5.2rem - .85rem);width:1.7rem;height:1.7rem;border-radius:50%;background:var(--yel)}.ticket::before{top:-.85rem}.ticket::after{bottom:-.85rem}
+.ticket h3{font:400 1.7rem/1.4 Chonburi,Tahoma,serif}#tp{background:#fff;color:var(--ink);border-radius:.4rem;padding:.7rem .9rem;margin:.3rem 0 .8rem}
+</style>
+<section id="s6" class="yel" aria-label="ฉาก 6 อยากเรียนรู้อะไร" data-note="<b>2 นาที</b> ถามห้องทีละหัวข้อว่าใครสนใจให้ยกมือ แล้วกดหัวข้อที่คนยกมากที่สุดก่อน อ่านคำสั่งบนตั๋วและชวนให้คัดลอกไปลองคืนนี้"><div class="in">
+<div><h2>คุณอยากเรียนรู้อะไรกับ Claude AI</h2><p>เลือกหัวข้อ แล้วรับตั๋วพร้อมคำสั่งไปลองก่อน</p><div class="row" id="pains"></div></div>
+<div class="ticket"><div aria-live="polite"><h3 id="tm"></h3><p id="tb"></p><b>คำสั่งไว้ลองคืนนี้</b><p id="tp"></p><button class="go" id="copy">คัดลอกคำสั่ง</button></div><div class="stub"><b>คอร์สถัดไป</b></div></div>
+</div></section>
+
+<style>
+#cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.3rem 0 1rem}
+#cs button{display:flex;gap:.7rem;align-items:center;font-size:1.15rem;min-height:3.6rem}#cs button::before{content:"";flex:none;width:1.3rem;height:1.3rem;border:2px solid currentColor;border-radius:.25rem;font-size:1rem;line-height:1.05rem;text-align:center}#cs [aria-pressed=true]::before{content:"✓"}
+#s7 label{font-weight:600;font-size:1.1rem}#other{width:100%;margin:.3rem 0 1rem}#other:focus-visible{outline:3px solid #0b6bcb;outline-offset:2px}#other::placeholder{color:#7a5a61}
+#ans{background:var(--pink);border-radius:.5rem;padding:.7rem 1rem;margin-bottom:.8rem;overflow-wrap:anywhere}#send{align-self:flex-start}
+#tally{margin-top:1rem;border-top:2px solid var(--ink);padding-top:.7rem}#tally h3{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}#tally h3 span{font-weight:400;font-size:.9rem}.tb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:.6rem;align-items:center;margin:.35rem 0}.tb i{display:block;height:1.4rem;border-radius:.3rem;background:var(--red);min-width:2px;transition:width .4s}.tb b{text-align:end}#oth{margin:.5rem 0 0;overflow-wrap:anywhere}
+@media(max-width:480px){#cs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="s7" class="deep" aria-label="ฉาก 7 เลือกคอร์ส" data-note="<b>2 นาที</b> ให้ผู้ฟังเลือกคอร์สบนมือถือ เลือกได้มากกว่าหนึ่ง ถ้าไม่มีในรายการให้พิมพ์ในช่องอื่นๆ แล้วกดส่งคำตอบ กราฟบนจอจะขยับตามคำตอบที่เข้ามา อ่านผลให้ห้องฟัง แล้วแจ้งวันเรียนและช่องทางสมัคร ผลทั้งหมดดูได้ในหน้า admin"><div class="in">
+<div><h2>คุณอยากอบรมคอร์สไหน</h2><p>เลือกสิ่งที่สนใจได้มากกว่าหนึ่งข้อ แล้วกดส่งคำตอบ ผลโหวตทั้งห้องจะขึ้นบนจอ</p><p><b>วันเรียนและช่องทางสมัคร สอบถามวิทยากรได้ก่อนออกจากห้อง</b></p></div>
+<div class="screen"><div id="cs"></div><label for="other">อื่นๆ ระบุ</label><input id="other" maxlength="120" placeholder="พิมพ์เรื่องที่อยากเรียน" autocomplete="off"><div id="ans" aria-live="polite"></div><button id="send" class="go">ส่งคำตอบ</button><div id="tally" aria-live="polite"></div><p class="sm" id="sent">ไม่ต้องใส่ชื่อ ส่งใหม่ได้ ระบบเก็บคำตอบล่าสุดของแต่ละเครื่อง</p></div>
+</div></section>
+</main>
+
+<style>
+nav{display:flex;align-items:center;gap:.5rem;padding:.45rem max(2vw,10px);background:var(--deep);color:#fff}
+nav button{border-color:#fff6;padding:.3rem .8rem}nav button:disabled{opacity:.35;cursor:default}
+#dots{display:flex;flex:1;justify-content:center}#dots button{border:0;width:44px;padding:0;display:grid;place-items:center;background:none}#dots button::before{content:"";width:12px;height:12px;border-radius:6px;background:#fff7;transition:.2s}#dots [aria-current=true]::before{width:30px;background:var(--yel)}
+#note{background:#fff;color:var(--ink);padding:.8rem max(4vw,16px);max-height:30vh;overflow:auto}
+@media(max-width:600px){#dots button{width:18px}#full{display:none}nav button{padding:.3rem .6rem}#dots [aria-current=true]::before{width:18px}}
+</style>
+<div id="note" hidden></div>
+<nav aria-label="ควบคุมสไลด์"><button id="prev">ก่อนหน้า</button><div id="dots"></div><button id="nb" aria-pressed="false">โน้ต</button><button id="full">เต็มจอ</button><button id="next" class="go">ถัดไป</button></nav>
+
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const pick=(box,n)=>[...$(box).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+const chips=(box,list,fn)=>{$(box).innerHTML=list.map(x=>`<button aria-pressed="false">${x}</button>`).join('');[...$(box).children].forEach((b,i)=>b.onclick=()=>fn(i))};
+
+/* ฉาก 1 */
+const jobs=[
+ {n:'ทำควิซ',a:'ทำควิซเรื่องฟิชชิงให้นักเรียน 1 ข้อ กดตอบแล้วเฉลยทันที',h:`<h3>อีเมลแบบไหนน่าสงสัยที่สุด</h3><div class="opt"><button data-a="0">ใบเสร็จจากร้านที่เราเพิ่งสั่งของ</button><button data-a="1">แจ้งว่าบัญชีจะถูกปิดใน 1 ชั่วโมง ให้กดลิงก์ใส่รหัสผ่าน</button><button data-a="0">ปฏิทินเตือนประชุมที่เรานัดไว้เอง</button></div><p id="qa" style="margin:.8rem 0 0">ลองกดตอบได้เลย</p>`},
+ {n:'สรุปประชุม',a:'สรุปโน้ตประชุมนี้เป็นรายการงาน บอกผู้รับผิดชอบและกำหนดส่ง',h:`<h3>งานที่ต้องทำต่อ</h3><div class="task"><b>จองห้องคอมพิวเตอร์ 2 ห้อง</b><span>ครูนก</span><span>ส่งภายในวันจันทร์</span></div><div class="task"><b>ทำแบบประเมินผู้เข้าอบรม</b><span>ครูเอก</span><span>ส่งภายในวันพุธ</span></div><div class="task"><b>แจ้งกำหนดการให้ผู้ปกครอง</b><span>ยังไม่มีชื่อ</span><span>ในโน้ตไม่ได้ระบุ ควรถามที่ประชุม</span></div>`},
+ {n:'วางแผนคาบสอน',a:'วางแผนคาบ 50 นาที เรื่องการตั้งรหัสผ่าน เน้นลงมือทำ',h:`<h3>คาบ 50 นาที รหัสผ่านที่จำง่ายแต่เดายาก</h3><div class="bar"><div style="flex:10">10 นาที</div><div style="flex:25">25 นาที</div><div style="flex:15">15 นาที</div></div><p><b>เปิดเรื่อง</b> ทายว่ารหัสผ่านไหนเดาง่ายสุด</p><p><b>ลงมือทำ</b> จับคู่สร้างวลีรหัสผ่าน แล้วให้เพื่อนวิจารณ์</p><p style="margin:0"><b>สรุป</b> เขียนข้อตกลงของตัวเอง 3 ข้อ</p>`}];
+let tick;
+const show=(i,fast)=>{clearInterval(tick);pick('jobs',i);const j=jobs[i],done=()=>{$('ask').textContent=j.a;$('res').innerHTML=`<div class="out">${j.h}</div>`};
+ if(fast||calm.matches)return done();
+ $('res').innerHTML='';const t=[...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(j.a)].map(s=>s.segment);let k=0;
+ tick=setInterval(()=>{$('ask').textContent=t.slice(0,k+=2).join('');if(k>=t.length){clearInterval(tick);done()}},35)};
+chips('jobs',jobs.map(j=>j.n),i=>show(i));show(0,true);
+$('res').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const ok=b.dataset.a==='1';b.className=ok?'ok':'no';$('qa').innerHTML=ok?'<b>ถูกต้อง</b> เร่งให้รีบ ขู่ให้กลัว และขอรหัสผ่าน คือสัญญาณของฟิชชิง':'<b>ยังไม่ใช่</b> ลองหาอีเมลที่เร่งเราและขอข้อมูลลับ'};
+
+/* ฉาก 2 */
+const qs=[['อ่านไฟล์ PDF ที่แนบ แล้วสรุปเป็นภาษาไทย',1,'แนบไฟล์แล้วถามต่อได้เลย แต่ควรเปิดต้นฉบับเทียบจุดสำคัญด้วย'],
+['สร้างเกมที่กดเล่นได้ จากคำสั่งภาษาไทย',1,'สไลด์ที่คุณกำลังกดอยู่นี้ก็สร้างด้วย Claude'],
+['ตอบถูกทุกครั้ง จนไม่ต้องตรวจ',0,'AI ตอบผิดได้ทั้งที่ฟังดูมั่นใจ คนใช้จึงต้องตรวจเสมอ'],
+['ทำสไลด์ แล้วดาวน์โหลดเป็น PowerPoint',1,'สั่งเป็นไฟล์ PowerPoint ได้ แล้วเปิดแก้ต่อเอง'],
+['รู้ว่าวันนี้ใครขาดเรียน ทั้งที่เรายังไม่ได้ให้ข้อมูล',0,'Claude เห็นเฉพาะสิ่งที่เราพิมพ์ แนบ หรือเชื่อมต่อให้ และข้อมูลผู้เรียนควรคิดก่อนใส่ทุกครั้ง']];
+let qi=0,sc=0;$('tot').textContent=qs.length;$('pips').innerHTML=qs.map(()=>'<i></i>').join('');
+const ask=()=>{$('q').textContent=qs[qi][0];$('why').textContent='';$('nextq').style.visibility='hidden';for(const b of['yes','nope']){$(b).className='vote';$(b).disabled=false}};
+const vote=v=>{const[,a,w]=qs[qi],ok=v===a;sc+=ok;$('score').textContent=sc;$(v?'yes':'nope').className='vote '+(ok?'ok':'no');$('yes').disabled=$('nope').disabled=true;$('why').innerHTML=`<b>${ok?'ทายถูก':'ทายพลาด'} คำตอบคือ${a?'ทำได้':'ทำไม่ได้'}</b><br>${w}`;$('pips').children[qi].className=ok?'ok':'no';$('nextq').textContent=qi<qs.length-1?'ข้อต่อไป':'เล่นใหม่';$('nextq').style.visibility=''};
+$('yes').onclick=()=>vote(1);$('nope').onclick=()=>vote(0);
+$('nextq').onclick=()=>{if(++qi===qs.length){qi=sc=0;$('score').textContent=0;[...$('pips').children].forEach(p=>p.className='')}ask()};ask();
+
+/* ฉาก 3 */
+const parts=[['ใครเป็นผู้เรียน','ปวช. ปี 1',' สำหรับนักเรียน ปวช. ปี 1 ใช้ภาษาง่าย'],['อยากได้รูปแบบไหน','3 ข้อ ใช้เวลา 15 นาที',' มี 3 ข้อ ทำเสร็จใน 15 นาที'],['บริบทจริงของเรา','นักเรียนใช้มือถือเป็นหลัก',' โยงกับแอปบนมือถือที่ใช้ทุกวัน'],['วัดผลอย่างไร','เกณฑ์ 3 ระดับ',' พร้อมเกณฑ์ให้คะแนน 3 ระดับ']];
+const on=[true,false,false,false];
+$('tog').innerHTML=parts.map(p=>`<button><div>${p[0]}<br><span>${p[1]}</span></div></button>`).join('');
+const sheet=last=>{const[w,f,c,r]=on,n=i=>i===last?' class="new"':'';
+ [...$('tog').children].forEach((b,i)=>b.setAttribute('aria-pressed',on[i]));
+ $('prompt').innerHTML='ทำใบงานเรื่องรหัสผ่าน'+parts.map((p,i)=>on[i]?`<mark>${p[2]}</mark>`:'').join('');
+ const items=c?['เปิดแอปที่ใช้บ่อยสุด 1 แอป ดูว่าเปิดยืนยันตัวตนสองชั้นไว้หรือยัง','เพื่อนขอยืมมือถือและถามรหัสปลดล็อก จะตอบเพื่อนว่าอย่างไร','แต่งวลีรหัสผ่านจากของ 4 อย่างในกระเป๋า ห้ามใช้รหัสจริง']
+  :w?['รหัสผ่าน 123456 เดาง่ายเพราะอะไร','ทำไมไม่ควรใช้รหัสเดียวกันทุกแอป','ลองแต่งรหัสผ่านที่จำง่ายแต่เดายาก 1 อัน ห้ามใช้รหัสจริง']
+  :['จงอธิบายความหมายของรหัสผ่าน','จงบอกความสำคัญของความมั่นคงปลอดภัยสารสนเทศ','จงวิเคราะห์แนวทางการบริหารจัดการรหัสผ่าน'];
+ const all=f?items:[...items,'จงอภิปรายผลกระทบของรหัสผ่านที่ไม่ปลอดภัย','จงสรุปสาระสำคัญทั้งหมด'];
+ $('sheet').innerHTML=`<h3>${c?'ใบงาน มือถือของฉันปลอดภัยแค่ไหน':w?'ใบงาน รหัสผ่านที่เดายาก':'ใบงานเรื่องรหัสผ่าน'}</h3>${w||f?`<div class="meta">${w?`<span${n(0)}>ชั้น ปวช. 1</span>`:''}${f?`<span${n(1)}>เวลา 15 นาที</span><span${n(1)}>ข้อละ 5 คะแนน</span>`:''}</div>`:''}<ol${last===0||last===2?' class="new"':''}>${all.map(x=>`<li>${x}</li>`).join('')}</ol>${r?`<div class="rub${last===3?' new':''}"><div><b>ดีมาก</b><br>บอกเหตุผลและยกตัวอย่างได้</div><div><b>ผ่าน</b><br>บอกเหตุผลได้</div><div><b>ฝึกเพิ่ม</b><br>ตอบได้แต่ยังไม่มีเหตุผล</div></div>`:''}`};
+[...$('tog').children].forEach((b,i)=>b.onclick=()=>{on[i]=!on[i];sheet(i)});sheet();
+
+/* ฉาก 4 */
+const ls=[['HTTPS ช่วยเข้ารหัสข้อมูลที่ส่งระหว่างเบราว์เซอร์กับเว็บไซต์','ประโยคนี้ถูก การเข้ารหัสช่วยกันคนดักอ่านระหว่างทาง'],['ดังนั้นเว็บที่ขึ้นต้นด้วย https:// จึงเชื่อถือได้ทุกเว็บ',''],['การยืนยันตัวตนสองชั้นช่วยลดความเสี่ยงเมื่อรหัสผ่านรั่ว','ประโยคนี้ถูก คนที่ได้รหัสผ่านไปยังต้องผ่านอีกหนึ่งชั้น'],['ไม่ควรใช้รหัสผ่านเดียวกันกับหลายบัญชี','ประโยคนี้ถูก เพราะรั่วที่เดียวจะกระทบทุกบัญชี']];
+$('lines').innerHTML=ls.map(l=>`<button>${l[0]}</button>`).join('');
+$('verdict').innerHTML='ยังไม่ต้องรีบ อ่านให้ครบทั้งสี่บรรทัดก่อน';
+[...$('lines').children].forEach((b,i)=>b.onclick=()=>{const hit=i===1;[...$('lines').children].forEach(x=>x.className='');b.className=hit?'ok':'no';$('verdict').innerHTML=hit?'<b>จับได้แล้ว</b> เว็บปลอมก็ใช้ https ได้ การเข้ารหัสไม่ได้รับรองว่าเจ้าของเว็บซื่อสัตย์ สังเกตคำว่า “ดังนั้น” และ “ทุกเว็บ” ที่สรุปเกินหลักฐาน':'<b>ยังไม่ใช่บรรทัดนี้</b> '+ls[i][1]});
+
+/* ฉาก 5 */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const dev=store.get('tz-dev')||(()=>{const d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));store.set('tz-dev',d);return d})();
+const post=async b=>{const r=await fetch('/api/t',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,dev})});return r.json()};
+const steps=[['ทำหน้าเช็กชื่อ','พิมพ์ชื่อจากมือถือ แล้วขึ้นบนจอ'],['เพิ่มยอดสรุป','นับคนทันที กดมา สาย ขาดได้'],['บันทึกเวลา','รู้ว่าใครเช็กชื่อเมื่อไร'],['ทำข้อความสรุป','พร้อมส่งให้ครูที่ปรึกษา']];
+const lab=['มา','สาย','ขาด'];let lv=0,people=[],live=null;const mk={};
+const tm=s=>new Date(s).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const app=()=>{[...$('steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',i<=lv));
+ const key=p=>p.name+'|'+p.at,st=p=>mk[key(p)]??0,c=v=>people.filter(p=>st(p)===v).length,who=v=>people.filter(p=>st(p)===v).map(p=>p.name).join(' ')||'ไม่มี';
+ const list=people.slice().reverse();
+ $('app').innerHTML=`<h3>เช็กชื่อวันนี้ <span>${people.length} คน</span></h3>`
+ +(live===false?'<div class="wait">ยังเชื่อมระบบเก็บข้อมูลไม่ได้ ลองใหม่ในไม่กี่วินาที</div>':'')
+ +(lv>0&&people.length?`<div id="sum">${lab.map((l,v)=>`<div><b>${c(v)}</b>${l}</div>`).join('')}<div><b>${people.length}</b>ทั้งหมด</div></div>`:'')
+ +(people.length?`<div id="roster">${list.map((p,n)=>{const i=people.length-1-n;return `<div class="st"><div><b>${esc(p.name)}</b>${lv>1?`<time>${esc(tm(p.at))}</time>`:''}</div><div class="row">${lab.map((l,v)=>`<button id="k${i}${v}" data-k="${i}" data-v="${v}" aria-label="${esc(p.name)} ${l}" class="${st(p)===v?'on'+v:''}">${l}</button>`).join('')}</div></div>`}).join('')}</div>`:(live?'<div class="wait">ยังไม่มีใครเช็กชื่อ พิมพ์ชื่อเล่นแล้วกดเช็กชื่อได้เลย</div>':''))
+ +(lv>2&&people.length?`<div id="rep"><b>สรุปเช็กชื่อ</b><br>ทั้งหมด ${people.length} คน มา ${c(0)} สาย ${c(1)} ขาด ${c(2)}<br>สาย: ${esc(who(1))} / ขาด: ${esc(who(2))}</div>`:'')};
+$('steps').innerHTML=steps.map(x=>`<button><b>${x[0]}</b>${x[1]}</button>`).join('');
+[...$('steps').children].forEach((b,i)=>b.onclick=()=>{lv=i;app()});
+$('app').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const p=people[+b.dataset.k],v=+b.dataset.v,k=p.name+'|'+p.at;mk[k]=(mk[k]??0)===v&&v?0:v;app();const f=$(b.id);if(f)f.focus()};
+$('cname').value=store.get('tz-name')||'';
+$('ci').onsubmit=async e=>{e.preventDefault();const n=$('cname').value.trim().replace(/\s+/g,' ');if(!n){$('cmsg').textContent='พิมพ์ชื่อเล่นก่อน';return}
+ const b=$('ci').querySelector('button');b.disabled=true;$('cmsg').textContent='กำลังเช็กชื่อ…';
+ try{const j=await post({kind:'checkin',name:n});if(!j.ok)throw new Error(j.msg);store.set('tz-name',n);$('cmsg').textContent='เช็กชื่อแล้ว ดูชื่อคุณบนจอได้เลย';pull()}catch(x){$('cmsg').textContent=x.message||'เช็กชื่อไม่สำเร็จ ลองใหม่อีกครั้ง'}b.disabled=false};
+app();
+
+/* ฉาก 6 */
+const ps=[['งานวิจัย','จากหัวข้อกว้าง สู่โครงร่างวิจัย','เตรียมหัวข้อที่สนใจ และบทความที่อ่านแล้ว 2-3 เรื่องมาด้วย','ช่วยทำหัวข้อวิจัยเรื่อง ... ให้แคบลง เสนอคำถามวิจัย 3 แบบ พร้อมตัวแปรและวิธีเก็บข้อมูลที่เหมาะ ถ้าอ้างอิงงานใดให้ใส่ลิงก์ และบอกว่าจุดไหนฉันต้องตรวจเอง'],
+['สื่อการสอน','เปลี่ยนบทเรียนเก่าให้กดเล่นได้','เตรียมสไลด์หรือใบความรู้ 1 ชุดมาด้วย','ช่วยออกแบบเกมทบทวน 5 ข้อ เรื่อง ... สำหรับผู้เรียนระดับ ... ให้มีเฉลยพร้อมเหตุผลทุกข้อ ก่อนเริ่มถามฉันได้ไม่เกิน 3 คำถาม'],
+['ตัดต่อวีดีโอ','วางแผนคลิปให้จบก่อนลงมือตัด','เตรียมเรื่องที่อยากเล่า และคลิปสั้นที่ถ่ายไว้มาด้วย','ช่วยวางแผนตัดต่อคลิปเรื่อง ... ความยาว ... นาที ทำเป็นตารางเวลา ภาพที่ใช้ บทพูด และข้อความบนจอ ให้ 5 วินาทีแรกชวนดูต่อ แล้วร่างคำบรรยายภาษาไทยให้ด้วย'],
+['สร้างระบบ','เปลี่ยนงานซ้ำให้เป็นระบบ','เตรียมขั้นตอนงานที่ทำซ้ำทุกสัปดาห์ 1 เรื่องมาด้วย','ช่วยทำหน้าเว็บเช็กชื่อสำหรับ ... คน กดมา สาย ลา ขาดได้ มียอดสรุป และเตือนเมื่อขาดครบ ... ครั้ง ใช้ชื่อสมมติก่อน และถามฉันไม่เกิน 3 คำถามก่อนเริ่ม']];
+const tk=i=>{pick('pains',i);$('tm').textContent=ps[i][1];$('tb').textContent=ps[i][2];$('tp').textContent=ps[i][3];$('copy').textContent='คัดลอกคำสั่ง'};
+chips('pains',ps.map(p=>p[0]),tk);tk(0);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('tp').textContent);$('copy').textContent='คัดลอกแล้ว'}catch{getSelection().selectAllChildren($('tp'));$('copy').textContent='เลือกข้อความไว้แล้ว กดคัดลอกได้เลย'}};
+
+/* ฉาก 7 */
+let sel=[];const cn=ps.map(p=>p[0]);
+const reply=()=>{const o=$('other').value.trim();return[...cn.filter((_,i)=>sel.includes(i)),...(o?['อื่นๆ '+o]:[])]};
+const survey=()=>{[...$('cs').children].forEach((b,i)=>b.setAttribute('aria-pressed',sel.includes(i)));const a=reply();$('ans').textContent=a.length?'ฉันอยากอบรม Claude AI เรื่อง '+a.join(', '):'ยังไม่ได้เลือกคอร์ส';$('send').disabled=!a.length;$('send').style.opacity=a.length?1:.5;$('send').textContent='ส่งคำตอบ'};
+const keep=()=>window.claude?.hot?.snapshot(()=>({sel,other:$('other').value}));
+chips('cs',cn,i=>{sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];survey();keep()});
+$('other').oninput=()=>{survey();keep()};
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;b.textContent='กำลังส่ง…';try{const j=await post({kind:'survey',sel,other:$('other').value.trim()});if(!j.ok)throw new Error(j.msg);b.textContent='ส่งแล้ว แก้แล้วกดส่งใหม่ได้';pull()}catch(x){b.textContent='ส่งไม่สำเร็จ กดส่งอีกครั้ง'}b.disabled=false};
+let sv=null;const tally=()=>{if(!sv){$('tally').innerHTML=live===false?'<p>ยังเชื่อมระบบเก็บข้อมูลไม่ได้ ลองใหม่ในไม่กี่วินาที</p>':'';return}const mx=Math.max(1,...cn.map((_,i)=>sv.counts[i]||0));
+ $('tally').innerHTML=`<h3>ผลโหวตทั้งห้อง <span>ตอบแล้ว ${sv.n} คน</span></h3>`+cn.map((n,i)=>{const v=sv.counts[i]||0;return `<div class="tb"><span>${esc(n)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`}).join('')+(sv.others.length?`<p id="oth"><b>อื่นๆ</b> ${sv.others.slice(-6).map(esc).join(' · ')}</p>`:'')};
+tally();
+const back=d=>{if(d&&Array.isArray(d.sel)){sel=d.sel;$('other').value=d.other||''}survey()};
+survey();window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
+
+/* ควบคุมสไลด์ */
+const deck=$('deck'),ss=[...deck.querySelectorAll('section')];let cur=0;
+const go=(i,jump)=>{i=Math.max(0,Math.min(ss.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:jump||calm.matches?'auto':'smooth'});mark(i)};
+$('dots').innerHTML=ss.map(s=>`<button aria-label="${s.getAttribute('aria-label')}"></button>`).join('');
+const mark=i=>{cur=i;[...$('dots').children].forEach((d,k)=>d.setAttribute('aria-current',k===i));$('prev').disabled=!i;$('next').disabled=i===ss.length-1;$('note').innerHTML=ss[i].dataset.note};
+[...$('dots').children].forEach((d,i)=>d.onclick=()=>go(i));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+let st;deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>mark(Math.round(deck.scrollLeft/deck.clientWidth)),120)});
+const ro=new ResizeObserver(()=>go(cur,true));ro.observe(deck);
+const note=()=>{const h=$('note').hidden=!$('note').hidden;$('nb').setAttribute('aria-pressed',!h)};$('nb').onclick=note;
+$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{$('full').hidden=true})};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches?.('input'))return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(e.code==='KeyN')note()});
+mark(0);
+
+/* ข้อมูลสด */
+let last='';
+async function pull(){try{const r=await fetch('/api/t',{cache:'no-store'});const j=await r.json();if(!j.ok)throw 0;live=true;const s=JSON.stringify(j);if(s!==last){last=s;people=j.checkins||[];sv=j.survey;app();tally()}}catch{if(live!==false){live=false;app();tally()}}}
+pull();setInterval(()=>{if(document.visibilityState==='visible'&&(cur===4||cur===6))pull()},4000);
+}</script>
+</body></html>
