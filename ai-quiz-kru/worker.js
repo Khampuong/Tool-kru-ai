@@ -96,6 +96,16 @@ label.nm input{font:16px 'Sarabun',Tahoma,sans-serif;padding:10px 12px;border:2p
 .mrow .mt b{color:var(--accink)}
 .mrow input[type=file]{padding:8px}
 .cur{margin:0;padding-left:20px}
+.pmode{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.pmode label{display:flex;gap:8px;align-items:center;min-height:36px}
+.pmode input{accent-color:var(--acc);width:18px;height:18px}
+.slot{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.slot b{color:var(--accink)}
+.slot small{grid-column:2;color:var(--soft)}
+.slot input{font:15px 'Sarabun',Tahoma,sans-serif;padding:6px}
+@media (max-width:560px){.slot{grid-template-columns:1fr}.slot small{grid-column:1}}
+.send a{color:var(--accink)}
+.flist{margin:6px 0 0;padding-left:20px;columns:2 220px}
 .ghost.sm{padding:6px 14px}
 .who a{color:var(--accink)}
 </style>
@@ -354,16 +364,18 @@ function renderSub(){
   let h=whoBar();
   if(!SUB.loaded){box.innerHTML=h+'<p>กำลังโหลด…</p>';return}
   if(k==='plan'){
-    h+=`<div class="intro"><div><h2>ส่งแผนการจัดการเรียนรู้</h2><p>แผน 1 หน่วย มีแบบฟอร์มครบ N1–N11 รวมเป็นไฟล์เดียว (PDF, Word หรือ ZIP ไม่เกิน 20 MB)</p></div></div>`;
-    if(cur)h+=`<div class="send ok"><h3>ส่งแผนแล้ว</h3><p>${esc(cur.subject)} · ${esc(cur.unit)}<br>${esc(cur.fname)} (${mb(cur.size)}) · ${esc(when(cur.at))}<br>ส่งใหม่ได้ ไฟล์ใหม่จะแทนไฟล์เดิม</p></div>`;
-    h+=`<div class="q"><label class="fl">รายวิชา<input id="psubj" maxlength="120" value="${esc(cur?cur.subject:'')}"></label><label class="fl">ชื่อหน่วยการเรียนรู้<input id="punit" maxlength="120" value="${esc(cur?cur.unit:'')}"></label><label class="fl">ไฟล์แผนการสอน<input id="pfile" type="file" accept=".pdf,.doc,.docx,.zip"></label><p style="margin:0;font-weight:600">ยืนยันว่าในไฟล์มีแบบฟอร์มครบ</p><div class="chks">${NF.map(n=>`<label><input type="checkbox" class="pn" value="${n[0]}"> ${n[0]} ${esc(n[1])}</label>`).join('')}</div><p class="err" id="serr"></p><button class="primary" id="splan">${cur?'ส่งแผนใหม่':'ส่งแผน'}</button></div>`;
+    h+=`<div class="intro"><div><h2>ส่งแผนการจัดการเรียนรู้</h2><p>แผน 1 หน่วย ครบแบบฟอร์ม N1–N11 ส่งแยก 11 ไฟล์ หรือรวมเป็นไฟล์เดียวก็ได้ (PDF, Word หรือ ZIP ไฟล์ละไม่เกิน 20 MB)</p></div></div>`;
+    const sep=cur?cur.mode==='sep':true, cf=n=>cur&&cur.files?cur.files.find(x=>x.n===n):null;
+    if(cur)h+=`<div class="send ok"><h3>ส่งแผนแล้ว</h3><p>${esc(cur.subject)} · ${esc(cur.unit)} · ${esc(when(cur.at))}</p>${cur.mode==='sep'?`<ol class="flist">${cur.files.map(x=>`<li>${esc(x.n)} ${flink(x.fid,x.fname)}</li>`).join('')}</ol>`:`<p>${flink(cur.fid,cur.fname)} (${mb(cur.size)})</p>`}<p style="margin-top:8px">กดชื่อไฟล์เพื่อเปิดดู · ส่งใหม่ได้ ไฟล์ใหม่จะแทนไฟล์เดิม</p></div>`;
+    h+=`<div class="q"><label class="fl">รายวิชา<input id="psubj" maxlength="120" value="${esc(cur?cur.subject:'')}"></label><label class="fl">ชื่อหน่วยการเรียนรู้<input id="punit" maxlength="120" value="${esc(cur?cur.unit:'')}"></label><div class="pmode" role="radiogroup" aria-label="รูปแบบการส่งไฟล์"><label><input type="radio" name="pmode" value="sep" ${sep?'checked':''}> แยกไฟล์ตามแบบฟอร์ม N1–N11 (11 ไฟล์)</label><label><input type="radio" name="pmode" value="one" ${sep?'':'checked'}> ไฟล์เดียวรวม N1–N11</label></div><div id="psep" ${sep?'':'hidden'}>${NF.map(n=>{const c=cf(n[0]);return `<div class="slot"><b>${n[0]} ${esc(n[1])}</b><input type="file" class="pf" data-n="${n[0]}" accept=".pdf,.doc,.docx,.zip" aria-label="ไฟล์ ${n[0]}">${c?`<small>ไฟล์เดิม: ${flink(c.fid,c.fname)} (ไม่เลือกไฟล์ใหม่ = ใช้ไฟล์เดิม)</small>`:''}</div>`}).join('')}</div><div id="pone" ${sep?'hidden':''}><label class="fl">ไฟล์แผนการสอน (รวม N1–N11)<input id="pfile" type="file" accept=".pdf,.doc,.docx,.zip"></label>${cur&&cur.mode!=='sep'?`<p style="margin:-8px 0 12px;color:var(--soft)">ไฟล์เดิม: ${flink(cur.fid,cur.fname)} (ไม่เลือกไฟล์ใหม่ = ใช้ไฟล์เดิม)</p>`:''}<p style="margin:0;font-weight:600">ยืนยันว่าในไฟล์มีแบบฟอร์มครบ</p><div class="chks">${NF.map(n=>`<label><input type="checkbox" class="pn" value="${n[0]}"> ${n[0]} ${esc(n[1])}</label>`).join('')}</div></div><p class="err" id="serr"></p><button class="primary" id="splan">${cur?'ส่งแผนใหม่':'ส่งแผน'}</button></div>`;
   }else{
     h+=`<div class="intro"><div><h2>ส่งสื่อการสอน</h2><p>อย่างน้อย 2 สื่อ เป็นลิงก์หรือไฟล์ PDF (ไฟล์ละไม่เกิน 20 MB)</p></div></div>`;
-    if(cur)h+=`<div class="send ok"><h3>ส่งสื่อแล้ว ${cur.items.length} รายการ</h3><ol class="cur">${cur.items.map(m=>`<li>${esc(m.title)} · ${m.type==='link'?`<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">ลิงก์</a>`:esc(m.fname)+' ('+mb(m.size)+')'}</li>`).join('')}</ol><p style="margin-top:8px">${esc(when(cur.at))} · ส่งใหม่ได้ ชุดใหม่จะแทนชุดเดิมทั้งหมด</p></div>`;
+    if(cur)h+=`<div class="send ok"><h3>ส่งสื่อแล้ว ${cur.items.length} รายการ</h3><ol class="cur">${cur.items.map(m=>`<li>${esc(m.title)} · ${m.type==='link'?`<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">ลิงก์</a>`:flink(m.fid,m.fname)+' ('+mb(m.size)+')'}</li>`).join('')}</ol><p style="margin-top:8px">${esc(when(cur.at))} · ส่งใหม่ได้ ชุดใหม่จะแทนชุดเดิมทั้งหมด</p></div>`;
     h+=`<div class="q"><div id="mlist">${mrow(1)}${mrow(2)}</div><button type="button" class="ghost" id="madd">+ เพิ่มสื่อ</button><p class="err" id="serr" style="margin-top:12px!important"></p><button class="primary" id="smedia">${cur?'ส่งสื่อใหม่':'ส่งสื่อ'}</button></div>`;
   }
   box.innerHTML=h;
 }
+function flink(fid,fn){return `<a href="/api/file?${new URLSearchParams({fid,id:S.me.id})}" target="_blank" rel="noopener">${esc(fn)}</a>`}
 function renum(){document.querySelectorAll('#mlist .mrow').forEach((r,i)=>{r.querySelector('.mt b').textContent='สื่อที่ '+(i+1)})}
 async function upload(f){
   const r=await fetch('/api/upload?'+new URLSearchParams({id:S.me.id,fname:f.name}),{method:'POST',body:f,headers:{'content-type':f.type||'application/octet-stream'}});
@@ -376,13 +388,21 @@ async function sendWork(kind,btn){
   const body={kind,id:S.me.id,name:S.me.name};const files=[];
   if(kind==='plan'){
     body.subject=$('#psubj').value.trim();body.unit=$('#punit').value.trim();
-    const f=$('#pfile').files[0];body.n=[...document.querySelectorAll('.pn:checked')].map(x=>x.value);
     if(!body.subject||!body.unit)return fail('กรอกรายวิชาและชื่อหน่วยการเรียนรู้');
-    if(!f)return fail('ยังไม่ได้เลือกไฟล์แผนการสอน');
-    if(!/\.(pdf|docx?|zip)$/i.test(f.name))return fail('ไฟล์แผนต้องเป็น PDF, Word หรือ ZIP');
-    if(f.size>MAXF)return fail('ไฟล์ใหญ่เกิน 20 MB');
-    if(body.n.length<NF.length)return fail('ติ๊กยืนยันให้ครบ N1–N11');
-    files.push([body,'fid',f]);
+    const cur=SUB.plan,okf=(f,l)=>!/\.(pdf|docx?|zip)$/i.test(f.name)?l+': ต้องเป็นไฟล์ PDF, Word หรือ ZIP':f.size>MAXF?l+': ไฟล์ใหญ่เกิน 20 MB':'';
+    body.mode=document.querySelector('input[name=pmode]:checked').value;
+    if(body.mode==='sep'){
+      body.n=NF.map(n=>n[0]);body.files=[];
+      for(const inp of document.querySelectorAll('.pf')){
+        const n=inp.dataset.n,f=inp.files[0],old=cur&&cur.files?cur.files.find(x=>x.n===n):null,it={n};
+        if(f){const e=okf(f,n);if(e)return fail(e);files.push([it,'fid',f])}else if(old)it.fid=old.fid;else return fail('ยังไม่ได้เลือกไฟล์ '+n);
+        body.files.push(it);
+      }
+    }else{
+      const f=$('#pfile').files[0];body.n=[...document.querySelectorAll('.pn:checked')].map(x=>x.value);
+      if(f){const e=okf(f,'ไฟล์แผน');if(e)return fail(e);files.push([body,'fid',f])}else if(cur&&cur.mode!=='sep')body.fid=cur.fid;else return fail('ยังไม่ได้เลือกไฟล์แผนการสอน');
+      if(body.n.length<NF.length)return fail('ติ๊กยืนยันให้ครบ N1–N11');
+    }
   }else{
     const rows=[...document.querySelectorAll('#mlist .mrow')];body.items=[];
     if(rows.length<2)return fail('ต้องมีสื่ออย่างน้อย 2 รายการ');
@@ -419,7 +439,7 @@ document.addEventListener('change',e=>{
   if(m&&S.me){const x=S.p[S.view];if(x.done)return;x.ans[+m[1]]=+e.target.value;persist();const n=Object.keys(x.ans).length;const p=document.querySelector('.prog');if(p)p.textContent='ตอบแล้ว '+n+'/10 ข้อ';const b=$('#send');if(b&&n===10){b.disabled=false;b.style.opacity=1}}
 });
 document.addEventListener('input',e=>{if(e.target.id==='rname')S.draft.name=e.target.value});
-document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('mtype')){const r=e.target.closest('.mrow'),pdf=e.target.value==='pdf';r.querySelector('.murl').hidden=pdf;r.querySelector('.mfile').hidden=!pdf}});
+document.addEventListener('change',e=>{if(e.target.name==='pmode'){const sep=e.target.value==='sep';$('#psep').hidden=!sep;$('#pone').hidden=sep;return}if(e.target.classList&&e.target.classList.contains('mtype')){const r=e.target.closest('.mrow'),pdf=e.target.value==='pdf';r.querySelector('.murl').hidden=pdf;r.querySelector('.mfile').hidden=!pdf}});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-send]');
   if(a){const x=S.p[a.dataset.send];x.sent=true;x.msg='เปิดแท็บส่งคะแนนแล้ว ตรวจว่าขึ้นข้อความ “บันทึกเรียบร้อย”';persist();setTimeout(rerender,300);return}
@@ -534,9 +554,9 @@ function render(){
   const W={};(data.subs||[]).forEach(s=>{const w=W[s.id]||(W[s.id]={id:s.id,name:s.name});w[s.kind]={...JSON.parse(s.data),at:s.at}});
   const wl=Object.values(W).sort((a,b)=>a.name.localeCompare(b.name,'th'));window._W=W;
   const t=x=>x?new Date(x).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'';
-  const fb=(fid,fn,lab)=>`<button class="ghost sm" data-fid="${esc(fid)}" data-fn="${esc(fn)}">${esc(lab)}</button>`;
+  const fb=(fid,fn,lab)=>(/\.pdf$/i.test(fn)?`<button class="ghost sm" data-fid="${esc(fid)}" data-fn="${esc(fn)}" data-act="view">${esc(lab)} ดู</button> `:`${esc(lab)} `)+`<button class="ghost sm" data-fid="${esc(fid)}" data-fn="${esc(fn)}" data-act="dl" title="${esc(fn)}" aria-label="ดาวน์โหลด ${esc(fn)}">ดาวน์โหลด</button>`;
   $('#subs').innerHTML='<tr><th>ชื่อ-สกุล</th><th>แผนการสอน (N1–N11)</th><th>สื่อการสอน</th><th>จัดการ</th></tr>'+(wl.length?wl.map(w=>{
-    const pl=w.plan?`${esc(w.plan.subject)}<br>${esc(w.plan.unit)}<br>${fb(w.plan.fid,w.plan.fname,'ดาวน์โหลดแผน')}<br><small>${esc(t(w.plan.at))}</small>`:'<span class="down">ยังไม่ส่ง</span>';
+    const pl=w.plan?`${esc(w.plan.subject)}<br>${esc(w.plan.unit)}<br>${w.plan.mode==='sep'?w.plan.files.map(x=>fb(x.fid,x.fname,x.n)).join('<br>'):fb(w.plan.fid,w.plan.fname,'แผนรวม')}<br><small>${esc(t(w.plan.at))}</small>`:'<span class="down">ยังไม่ส่ง</span>';
     const md=w.media?w.media.items.map((m,i)=>`${i+1}. ${esc(m.title)} `+(m.type==='link'?`<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์</a>`:fb(m.fid,m.fname,'PDF'))).join('<br>')+`<br><small>${esc(t(w.media.at))}</small>`:'<span class="down">ยังไม่ส่ง</span>';
     return `<tr><td>${esc(w.name)}</td><td>${pl}</td><td>${md}</td><td><button class="del" data-wid="${esc(w.id)}">ลบ</button></td></tr>`}).join(''):'<tr><td colspan="4">ยังไม่มีงานส่ง</td></tr>');
   window._list=list;
@@ -572,7 +592,7 @@ async function del(body){
 }
 $('#subs').addEventListener('click',async e=>{
   const f=e.target.closest('button[data-fid]');
-  if(f){const lab=f.textContent;f.disabled=true;f.textContent='กำลังดาวน์โหลด…';try{const r=await fetch('/api/admin/file?fid='+encodeURIComponent(f.dataset.fid),{headers:{'x-admin-key':key}});if(!r.ok)throw 0;const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.dataset.fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(x){$('#err').textContent='ดาวน์โหลดไม่สำเร็จ'}f.disabled=false;f.textContent=lab;return}
+  if(f){const lab=f.textContent,view=f.dataset.act==='view',win=view?window.open('','_blank'):null;f.disabled=true;f.textContent='กำลังโหลด…';try{const r=await fetch('/api/admin/file?fid='+encodeURIComponent(f.dataset.fid),{headers:{'x-admin-key':key}});if(!r.ok)throw 0;const b=await r.blob();const u=URL.createObjectURL(b);if(win){win.location.href=u}else{const a=document.createElement('a');a.href=u;a.download=f.dataset.fn;document.body.appendChild(a);a.click();a.remove()}setTimeout(()=>URL.revokeObjectURL(u),600000)}catch(x){if(win)win.close();$('#msg').textContent='โหลดไฟล์ไม่สำเร็จ'}f.disabled=false;f.textContent=lab;return}
   const b=e.target.closest('button[data-wid]');if(!b)return;
   const w=window._W[b.dataset.wid];if(!w)return;
   ask('ลบงานของ '+w.name,'เลือกรายการที่จะลบ ผู้เข้าอบรมส่งใหม่ได้ ลบแล้วกู้คืนไม่ได้',['plan','media'].filter(k=>w[k]),ks=>del({id:w.id,kinds:ks}));
@@ -685,6 +705,7 @@ async function dropFiles(db, data) {
   const ids = [];
   if (data && data.fid) ids.push(data.fid);
   if (data && Array.isArray(data.items)) data.items.forEach(x => { if (x.fid) ids.push(x.fid); });
+  if (data && Array.isArray(data.files)) data.files.forEach(x => { if (x.fid) ids.push(x.fid); });
   for (const f of ids) { await db.prepare('DELETE FROM files WHERE fid = ?').bind(f).run(); await db.prepare('DELETE FROM fmeta WHERE fid = ?').bind(f).run(); }
 }
 async function uploadFile(request, env) {
@@ -714,10 +735,20 @@ async function submitWork(request, env) {
   if (kind === 'plan') {
     const unit = clean(b.unit), subject = clean(b.subject), ns = Array.isArray(b.n) ? b.n.map(String) : [];
     if (!unit || !subject) return json({ ok: false, msg: 'กรอกรายวิชาและชื่อหน่วยการเรียนรู้' });
-    if (NFORMS.some(n => !ns.includes(n))) return json({ ok: false, msg: 'ต้องยืนยันว่ามีแบบฟอร์มครบ N1–N11' });
-    const m = await meta(b.fid);
-    if (!m) return json({ ok: false, msg: 'ไม่พบไฟล์แผนการสอน อัปโหลดใหม่อีกครั้ง' });
-    data = { subject, unit, fid: m.fid, fname: m.fname, size: m.size };
+    if (b.mode === 'sep') {
+      const fl = Array.isArray(b.files) ? b.files : [], out = [];
+      for (const n of NFORMS) {
+        const x = fl.find(f => f && f.n === n), m = await meta(x && x.fid);
+        if (!m) return json({ ok: false, msg: 'ไม่พบไฟล์ ' + n + ' อัปโหลดใหม่อีกครั้ง' });
+        out.push({ n, fid: m.fid, fname: m.fname, size: m.size });
+      }
+      data = { subject, unit, mode: 'sep', files: out };
+    } else {
+      if (NFORMS.some(n => !ns.includes(n))) return json({ ok: false, msg: 'ต้องยืนยันว่ามีแบบฟอร์มครบ N1–N11' });
+      const m = await meta(b.fid);
+      if (!m) return json({ ok: false, msg: 'ไม่พบไฟล์แผนการสอน อัปโหลดใหม่อีกครั้ง' });
+      data = { subject, unit, mode: 'one', fid: m.fid, fname: m.fname, size: m.size };
+    }
   } else {
     const items = Array.isArray(b.items) ? b.items : [];
     if (items.length < 2 || items.length > 10) return json({ ok: false, msg: 'ต้องมีสื่ออย่างน้อย 2 รายการ (ไม่เกิน 10)' });
@@ -739,20 +770,17 @@ async function submitWork(request, env) {
   }
   const old = await db.prepare('SELECT data FROM subs WHERE id = ? AND kind = ?').bind(id, kind).first();
   if (old) {
-    const keep = new Set([data.fid, ...(data.items || []).map(x => x.fid)].filter(Boolean));
+    const keep = new Set([data.fid, ...(data.items || []).map(x => x.fid), ...(data.files || []).map(x => x.fid)].filter(Boolean));
     const od = JSON.parse(old.data);
-    await dropFiles(db, { fid: keep.has(od.fid) ? null : od.fid, items: (od.items || []).filter(x => !keep.has(x.fid)) });
+    await dropFiles(db, { fid: keep.has(od.fid) ? null : od.fid, items: (od.items || []).filter(x => !keep.has(x.fid)), files: (od.files || []).filter(x => !keep.has(x.fid)) });
   }
   const at = new Date().toISOString();
   await db.prepare('INSERT OR REPLACE INTO subs (id, kind, name, data, at) VALUES (?, ?, ?, ?, ?)').bind(id, kind, name, JSON.stringify(data), at).run();
   return json({ ok: true, msg: 'ส่ง' + SUBK[kind] + 'เรียบร้อย', sub: { ...data, at } });
 }
-async function adminFile(request, env) {
-  if (!env.ADMIN_KEY || (request.headers.get('x-admin-key') || '') !== env.ADMIN_KEY) return json({ ok: false, msg: 'รหัสผ่านไม่ถูกต้อง' }, 403);
-  const fid = new URL(request.url).searchParams.get('fid') || '';
-  const m = await env.DB.prepare('SELECT fname, size FROM fmeta WHERE fid = ?').bind(fid).first();
-  if (!m) return json({ ok: false, msg: 'ไม่พบไฟล์' }, 404);
-  const n = Math.ceil(m.size / CHUNK);
+const MIME = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', zip: 'application/zip' };
+function streamFile(env, fid, m, dl) {
+  const n = Math.ceil(m.size / CHUNK), ext = (m.fname.match(/\.(\w+)$/) || [])[1] || '';
   let part = 0;
   const stream = new ReadableStream({ async pull(c) {
     if (part >= n) { c.close(); return; }
@@ -761,7 +789,21 @@ async function adminFile(request, env) {
     if (!r) { c.close(); return; }
     c.enqueue(new Uint8Array(r.data));
   } });
-  return new Response(stream, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(m.size), 'cache-control': 'no-store' } });
+  const inline = !dl && ext.toLowerCase() === 'pdf';
+  return new Response(stream, { headers: { 'content-type': MIME[ext.toLowerCase()] || 'application/octet-stream', 'content-length': String(m.size), 'content-disposition': (inline ? 'inline' : 'attachment') + "; filename*=UTF-8''" + encodeURIComponent(m.fname), 'x-content-type-options': 'nosniff', 'cache-control': 'private, no-store' } });
+}
+async function adminFile(request, env) {
+  if (!env.ADMIN_KEY || (request.headers.get('x-admin-key') || '') !== env.ADMIN_KEY) return json({ ok: false, msg: 'รหัสผ่านไม่ถูกต้อง' }, 403);
+  const fid = new URL(request.url).searchParams.get('fid') || '';
+  const m = await env.DB.prepare('SELECT fname, size FROM fmeta WHERE fid = ?').bind(fid).first();
+  if (!m) return json({ ok: false, msg: 'ไม่พบไฟล์' }, 404);
+  return streamFile(env, fid, m, false);
+}
+async function userFile(request, env) {
+  const p = new URL(request.url).searchParams, fid = p.get('fid') || '', id = clean(p.get('id')).replace(/\s+/g, '');
+  const m = await env.DB.prepare('SELECT fname, size FROM fmeta WHERE fid = ? AND id = ?').bind(fid, id).first();
+  if (!m) return new Response('ไม่พบไฟล์', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  return streamFile(env, fid, m, p.get('dl') === '1');
 }
 async function certBg(env) {
   const rows = (await env.DB.prepare('SELECT data FROM assets WHERE name = ? ORDER BY part').bind('certbg').all()).results;
@@ -799,6 +841,7 @@ if (path === '/api/admin/delete') return await adminDelete(request, env);
       if (path === '/api/upload') return await uploadFile(request, env);
       if (path === '/api/submit') return await submitWork(request, env);
       if (path === '/api/admin/file') return await adminFile(request, env);
+      if (path === '/api/file') return await userFile(request, env);
       if (path === '/admin') return page(ADMIN);
       return page(HTML);
     } catch (e) {
