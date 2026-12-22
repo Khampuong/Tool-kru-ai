@@ -26,14 +26,14 @@ header h1{font-size:clamp(26px,5vw,40px);font-weight:700}
 header p{color:#C9D3E0;margin:6px 0 20px}
 nav{display:flex;gap:6px;overflow-x:auto}
 nav a{flex:none;font:600 16px 'Prompt',Tahoma,sans-serif;color:#C9D3E0;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}.rlist{display:grid;gap:12px}.ritem{display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}.ritem:hover{border-color:var(--acc)}.ritem b{display:block;font:600 18px 'Prompt',Tahoma,sans-serif;color:var(--accink)}.ritem p{margin:4px 0 0}.ritem small{color:var(--soft);word-break:break-all}
 </style>
 <header>
 <div class="wrap">
 <h1>AI ช่วยเขียนแผนฐานสมรรถนะ</h1>
 <p>ทำแบบทดสอบก่อนเรียนก่อน แล้วจึงทำหลังเรียน · เกมเล่นได้ 1 ครั้ง · คะแนนส่งถึงวิทยากร</p>
 <nav>
-<a href="#pre" data-v="pre">ก่อนเรียน</a>
+<a href="#pre" data-v="pre">ก่อนเรียน</a><a href="#res" data-v="res">สื่อการเรียนรู้</a>
 <a href="#post" data-v="post">หลังเรียน</a>
 <a href="#game" data-v="game">เกม Prompt ดี / พัง</a>
 <a href="#plan" data-v="plan">ส่งแผน</a>
@@ -144,7 +144,7 @@ label.nm input{font:16px 'Sarabun',Tahoma,sans-serif;padding:10px 12px;border:2p
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 </style>
 <section id="v-game" hidden></section>
-<section id="v-sub" hidden></section>
+<section id="v-sub" hidden></section><section id="v-res" hidden></section>
 </main>
 
 <script>
@@ -424,14 +424,14 @@ async function sendWork(kind,btn){
     SUB[kind]=j.sub;renderSub();scrollTo({top:0,behavior:'smooth'});
   }catch(e){fail(e.message||'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง')}
 }
-function rerender(){if(S.view==='game')renderGame();else if(S.view==='plan'||S.view==='media')renderSub();else renderQuiz()}
+let RES=null;function host(u){try{return new URL(u).hostname}catch(e){return ''}}async function loadRes(){try{const r=await api({action:'res'});if(r.ok)RES=r.items}catch(e){RES=RES||[]}if(S.view==='res')renderRes()}function renderRes(){const box=$('#v-res');if(RES===null){box.innerHTML='<p>กำลังโหลด…</p>';return}box.innerHTML='<div class="intro"><div><h2>สื่อการเรียนรู้</h2><p>เอกสารและลิงก์ประกอบการอบรมจากวิทยากร กดเพื่อเปิดในแท็บใหม่</p></div></div>'+(RES.length?'<div class="rlist">'+RES.map(x=>`<a class="ritem" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b>${x.note?`<p>${esc(x.note)}</p>`:''}<small>${esc(host(x.url))}</small></a>`).join('')+'</div>':'<div class="lock"><h2>ยังไม่มีสื่อ</h2><p>วิทยากรจะเพิ่มสื่อการเรียนรู้ที่นี่</p></div>')}function rerender(){if(S.view==='res')return renderRes();if(S.view==='game')renderGame();else if(S.view==='plan'||S.view==='media')renderSub();else renderQuiz()}
 function show(){
-  const v=['pre','post','game','plan','media'].includes(location.hash.slice(1))?location.hash.slice(1):S.view;
+  const v=['pre','res','post','game','plan','media'].includes(location.hash.slice(1))?location.hash.slice(1):S.view;
   S.view=v;
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const sub=v==='plan'||v==='media';
-  $('#v-quiz').hidden=v==='game'||sub;$('#v-game').hidden=v!=='game';$('#v-sub').hidden=!sub;
-  if(sub){clearInterval(tick);renderSub()}else if(v==='game'){renderGame();const g=S.p.game.st;if(S.me&&g&&g.pick==null&&!S.p.game.done)startTimer()}else{clearInterval(tick);renderQuiz()}
+  $('#v-res').hidden=v!=='res';$('#v-quiz').hidden=v==='game'||sub||v==='res';$('#v-game').hidden=v!=='game';$('#v-sub').hidden=!sub;
+  if(v==='res'){clearInterval(tick);renderRes();loadRes()}else if(sub){clearInterval(tick);renderSub()}else if(v==='game'){renderGame();const g=S.p.game.st;if(S.me&&g&&g.pick==null&&!S.p.game.done)startTimer()}else{clearInterval(tick);renderQuiz()}
 }
 
 document.addEventListener('change',e=>{
@@ -525,7 +525,7 @@ button.danger{background:#B0392C;color:#FFFDF8}
 <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:20px">คะแนนรายคน</h2><div class="row"><button class="ghost" id="reload">รีเฟรช</button><button id="csv">ดาวน์โหลด CSV</button></div></div><div class="scroll"><table id="tbl"></table></div></div>
 <p class="msg" id="msg"></p>
 <div class="card"><h2 style="font-size:20px;margin-bottom:10px">งานที่ส่ง (แผนการสอนและสื่อการสอน)</h2><div class="scroll"><table id="subs"></table></div></div>
-<div class="card"><h2 style="font-size:20px;margin-bottom:10px">การส่งที่ถูกปฏิเสธ</h2><div class="scroll"><table id="rej"></table></div></div>
+<div class="card"><h2 style="font-size:20px;margin-bottom:6px">สื่อการเรียนรู้</h2><p style="margin:0 0 10px">ลิงก์ที่เพิ่มที่นี่จะแสดงในแท็บ “สื่อการเรียนรู้” ของหน้าแบบทดสอบ ต่อจากแท็บก่อนเรียน</p><div class="row" style="margin-bottom:6px"><input id="rt" placeholder="ชื่อสื่อ เช่น สไลด์ประกอบการบรรยาย" style="flex:2 1 220px"><input id="ru" type="url" placeholder="https://..." style="flex:2 1 220px"><input id="rn" placeholder="คำอธิบาย (ไม่บังคับ)" style="flex:3 1 260px"><button id="radd">เพิ่มสื่อ</button></div><p class="err" id="rerr"></p><div class="scroll"><table id="res"></table></div></div><div class="card"><h2 style="font-size:20px;margin-bottom:10px">การส่งที่ถูกปฏิเสธ</h2><div class="scroll"><table id="rej"></table></div></div>
 <div class="card"><h2 style="font-size:20px;margin-bottom:6px">ล้างข้อมูลทั้งหมด</h2><p style="margin:0 0 10px">ลบคะแนน งานที่ส่ง และการส่งที่ถูกปฏิเสธของทุกคน ใช้เมื่อเริ่มรุ่นอบรมใหม่ ลบแล้วกู้คืนไม่ได้ ควรดาวน์โหลด CSV ก่อน</p><button class="danger" id="wipe">ล้างข้อมูลทั้งหมด</button></div>
 </div>
 </main>
@@ -550,7 +550,7 @@ function render(){
   const avg=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'–';
   $('#stats').innerHTML=[['ผู้เข้าอบรม',list.length],['ทำก่อนเรียน',pre.length],['ทำหลังเรียน',post.length],['เฉลี่ยก่อนเรียน',avg(pre.map(p=>p.pre))],['เฉลี่ยหลังเรียน',avg(post.map(p=>p.post))],['พัฒนาการเฉลี่ย',both.length?((both.reduce((s,p)=>s+p.post-p.pre,0)/both.length)>=0?'+':'')+(both.reduce((s,p)=>s+p.post-p.pre,0)/both.length).toFixed(1):'–'],['เล่นเกม',game.length],['ส่งแผน',(data.subs||[]).filter(s=>s.kind==='plan').length],['ส่งสื่อ',(data.subs||[]).filter(s=>s.kind==='media').length]].map(([l,v])=>`<div class="card stat" style="margin:0"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
   $('#tbl').innerHTML='<tr><th>ชื่อ-สกุล</th><th>ก่อนเรียน (10)</th><th>หลังเรียน (10)</th><th>พัฒนาการ</th><th>คะแนนเกม</th><th>จัดการ</th></tr>'+list.map(p=>{const d=p.pre!=null&&p.post!=null?p.post-p.pre:null;return `<tr><td>${esc(p.name)}</td><td>${esc(p.pre??'–')}</td><td>${esc(p.post??'–')}</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'–':(d>0?'+':'')+d}</td><td>${esc(p.game??'–')}</td><td><button class="del" data-id="${esc(p.id)}">ลบ</button></td></tr>`}).join('')+(list.length?'':'<tr><td colspan="6">ยังไม่มีข้อมูล</td></tr>');
-  $('#rej').innerHTML='<tr><th>เวลา</th><th>รายการ</th><th>ชื่อ-สกุล</th><th>คะแนน</th><th>เหตุผล</th></tr>'+(data.rejects.length?data.rejects.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString('th-TH'))}</td><td>${esc({pre:'ก่อนเรียน',post:'หลังเรียน',game:'เกม'}[r.kind]||r.kind)}</td><td>${esc(r.name)}</td><td>${esc(r.score)}</td><td>${esc(r.reason)}</td></tr>`).join(''):'<tr><td colspan="5">ไม่มี</td></tr>');
+  $('#res').innerHTML='<tr><th>ชื่อสื่อ</th><th>ลิงก์</th><th>คำอธิบาย</th><th>จัดการ</th></tr>'+((data.res||[]).length?data.res.map(x=>`<tr><td>${esc(x.title)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:#A84E14">${esc(x.url)}</a></td><td style="white-space:normal">${esc(x.note)}</td><td><button class="del" data-rid="${esc(x.rid)}">ลบ</button></td></tr>`).join(''):'<tr><td colspan="4">ยังไม่มีสื่อ</td></tr>');$('#rej').innerHTML='<tr><th>เวลา</th><th>รายการ</th><th>ชื่อ-สกุล</th><th>คะแนน</th><th>เหตุผล</th></tr>'+(data.rejects.length?data.rejects.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString('th-TH'))}</td><td>${esc({pre:'ก่อนเรียน',post:'หลังเรียน',game:'เกม'}[r.kind]||r.kind)}</td><td>${esc(r.name)}</td><td>${esc(r.score)}</td><td>${esc(r.reason)}</td></tr>`).join(''):'<tr><td colspan="5">ไม่มี</td></tr>');
   const W={};(data.subs||[]).forEach(s=>{const w=W[s.id]||(W[s.id]={id:s.id,name:s.name});w[s.kind]={...JSON.parse(s.data),at:s.at}});
   const wl=Object.values(W).sort((a,b)=>a.name.localeCompare(b.name,'th'));window._W=W;
   const t=x=>x?new Date(x).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'';
@@ -597,7 +597,7 @@ $('#subs').addEventListener('click',async e=>{
   const w=window._W[b.dataset.wid];if(!w)return;
   ask('ลบงานของ '+w.name,'เลือกรายการที่จะลบ ผู้เข้าอบรมส่งใหม่ได้ ลบแล้วกู้คืนไม่ได้',['plan','media'].filter(k=>w[k]),ks=>del({id:w.id,kinds:ks}));
 });
-$('#tbl').addEventListener('click',e=>{
+async function resApi(body){const r=await fetch('/api/admin/res',{method:'POST',headers:{'x-admin-key':key,'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({ok:false,msg:'บันทึกไม่สำเร็จ'}));$('#rerr').textContent=j.ok?'':(j.msg||'บันทึกไม่สำเร็จ');$('#msg').textContent=j.ok?j.msg:'';if(j.ok)await load();return j.ok}$('#radd').addEventListener('click',async()=>{const t=$('#radd');t.disabled=true;if(await resApi({op:'add',title:$('#rt').value,url:$('#ru').value,note:$('#rn').value})){$('#rt').value='';$('#ru').value='';$('#rn').value=''}t.disabled=false});$('#res').addEventListener('click',e=>{const b=e.target.closest('button[data-rid]');if(!b)return;const x=(data.res||[]).find(r=>String(r.rid)===b.dataset.rid);if(!x)return;ask('ลบสื่อ '+x.title,'สื่อนี้จะหายจากแท็บสื่อการเรียนรู้ของผู้เข้าอบรม',[],()=>resApi({op:'del',rid:x.rid}))});$('#tbl').addEventListener('click',e=>{
   const b=e.target.closest('button.del');if(!b)return;
   const p=window._list.find(x=>x.id===b.dataset.id);if(!p)return;
   const kinds=['pre','post','game'].filter(k=>p[k]!=null);
@@ -624,7 +624,7 @@ async function api(request, env) {
   if (!db) return json({ ok: false, code: 'nodb', msg: 'ระบบเก็บคะแนนยังไม่พร้อม' }, 500);
   const p = new URL(request.url).searchParams;
   const id = clean(p.get('id')).replace(/\s+/g, '');
-  if (p.get('action') === 'status') {
+  if (p.get('action') === 'res') { const r = await db.prepare('SELECT rid, title, url, note FROM res ORDER BY rid').all(); return json({ ok: true, items: r.results }); } if (p.get('action') === 'status') {
     if (!id) return json({ ok: false, code: 'bad', msg: 'ไม่พบชื่อ' });
     const rows = await db.prepare('SELECT kind, score FROM scores WHERE id = ?').bind(id).all();
     const out = { ok: true, code: 'status', pre: null, post: null, game: null };
@@ -670,7 +670,7 @@ async function admin(request, env) {
   const rows = await env.DB.prepare('SELECT kind, id, name, score, max, detail, at FROM scores ORDER BY at').all();
   const rej = await env.DB.prepare('SELECT at, kind, id, name, score, reason FROM rejects ORDER BY at DESC LIMIT 200').all();
   const subs = await env.DB.prepare('SELECT id, kind, name, data, at FROM subs ORDER BY at').all();
-  return json({ ok: true, rows: rows.results, rejects: rej.results, subs: subs.results });
+  const res = await env.DB.prepare('SELECT rid, title, url, note, at FROM res ORDER BY rid').all(); return json({ ok: true, rows: rows.results, rejects: rej.results, subs: subs.results, res: res.results });
 }
 async function adminDelete(request, env) {
 if (!env.ADMIN_KEY) return json({ ok: false, msg: 'ยังไม่ได้ตั้งรหัสผ่านผู้ดูแล (ADMIN_KEY) ใน Cloudflare' });
@@ -792,7 +792,7 @@ function streamFile(env, fid, m, dl) {
   const inline = !dl && ext.toLowerCase() === 'pdf';
   return new Response(stream, { headers: { 'content-type': MIME[ext.toLowerCase()] || 'application/octet-stream', 'content-length': String(m.size), 'content-disposition': (inline ? 'inline' : 'attachment') + "; filename*=UTF-8''" + encodeURIComponent(m.fname), 'x-content-type-options': 'nosniff', 'cache-control': 'private, no-store' } });
 }
-async function adminFile(request, env) {
+async function adminRes(request, env) { if (!env.ADMIN_KEY || (request.headers.get('x-admin-key') || '') !== env.ADMIN_KEY) return json({ ok: false, msg: 'รหัสผ่านไม่ถูกต้อง' }, 403); if (request.method !== 'POST') return json({ ok: false, msg: 'ต้องใช้ POST' }, 405); const b = await request.json().catch(() => ({})); if (b.op === 'del') { await env.DB.prepare('DELETE FROM res WHERE rid = ?').bind(Number(b.rid) || 0).run(); return json({ ok: true, msg: 'ลบสื่อแล้ว' }); } const title = String(b.title || '').trim().slice(0, 200), url = String(b.url || '').trim().slice(0, 1000), note = String(b.note || '').trim().slice(0, 500); if (!title) return json({ ok: false, msg: 'กรอกชื่อสื่อ' }); if (!/^https?:\/\/\S+$/i.test(url)) return json({ ok: false, msg: 'ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://' }); await env.DB.prepare('INSERT INTO res (title, url, note, at) VALUES (?, ?, ?, ?)').bind(title, url, note, new Date().toISOString()).run(); return json({ ok: true, msg: 'เพิ่มสื่อแล้ว' }); } async function adminFile(request, env) {
   if (!env.ADMIN_KEY || (request.headers.get('x-admin-key') || '') !== env.ADMIN_KEY) return json({ ok: false, msg: 'รหัสผ่านไม่ถูกต้อง' }, 403);
   const fid = new URL(request.url).searchParams.get('fid') || '';
   const m = await env.DB.prepare('SELECT fname, size FROM fmeta WHERE fid = ?').bind(fid).first();
@@ -840,7 +840,7 @@ if (path === '/api/admin/delete') return await adminDelete(request, env);
       if (path === '/api/certbg-import') return await certImport(request, env);
       if (path === '/api/upload') return await uploadFile(request, env);
       if (path === '/api/submit') return await submitWork(request, env);
-      if (path === '/api/admin/file') return await adminFile(request, env);
+      if (path === '/api/admin/file') return await adminFile(request, env); if (path === '/api/admin/res') return await adminRes(request, env);
       if (path === '/api/file') return await userFile(request, env);
       if (path === '/admin') return page(ADMIN);
       return page(HTML);
